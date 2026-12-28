@@ -27,18 +27,18 @@ const ThemeBoard = () => {
 };
 
 const TOKENS = [
-    { name: "Primary action", use: "The one button that moves the work forward.", style: { background: "#162441", color: "#fdfdfd" } },
-    { name: "Inset surface", use: "Anything that sits inside a panel.", style: { background: "#f5f4f3", color: "#3f3f3f" } },
-    { name: "Warning", use: "Needs a look before you carry on.", style: { background: "#fff3e3", color: "#834000", border: "1px solid #d08200" } },
+    { name: "Primary action", use: "Main call to action", style: { background: "#162441", color: "#fdfdfd" } },
+    { name: "Inset surface", use: "Nested content areas", style: { background: "#f5f4f3", color: "#3f3f3f" } },
+    { name: "Warning", use: "Needs attention", style: { background: "#fff3e3", color: "#834000", border: "1px solid #d08200" } },
 ];
 
 const APPS = [
-    { name: "Web app", use: "Where lawyers do most of their work" },
-    { name: "Word add-in", use: "Review and drafting inside a document" },
-    { name: "Translation app", use: "Translating legal documents" },
+    { name: "Web app", use: "Core platform" },
+    { name: "Word add-in", use: "Review and drafting in Word" },
+    { name: "Translation app", use: "Legal document translation" },
 ];
 
-/** Three colours named for their job, and the three apps that read them. */
+/** Three semantic colours, and the three apps that share them. */
 const Tokens = () => (
     <div className="flex flex-col gap-4 max-md:mx-6 p-6 md:p-12 rounded-[16px] bg-primary-200 text-base">
         <div className="grid md:grid-cols-3 gap-4">
@@ -57,7 +57,7 @@ const Tokens = () => (
                 </div>
             ))}
         </div>
-        <p className="pt-2">Each value is defined once, and every app reads the same definition.</p>
+        <p className="pt-2">One set of tokens, shared across all three products.</p>
     </div>
 );
 
@@ -87,7 +87,7 @@ const DesignSystem = ({ isMobile }: { isMobile: boolean }) => (
                 { label: "Shipped", color: "green" },
             ],
             description:
-                "Jolly DS is Jurisphere’s design system: the shared tokens and components behind its web app, Word add-in and translation app. I started it in April 2026 and was its main contributor: I designed the components and built them in React, working with engineers who reviewed and extended it.",
+                "Jolly DS is Jurisphere’s design system, shared across its web app, Word add-in and translation app. I started it in April 2026 and was the main contributor, designing the components and building them in React alongside the engineering team.",
             details: [
                 { label: "Role", value: "Design engineer" },
                 { label: "Tools", value: <p>React, TypeScript, Tailwind CSS, <br className="max-md:hidden" /> Radix UI, Storybook</p> },
@@ -96,33 +96,23 @@ const DesignSystem = ({ isMobile }: { isMobile: boolean }) => (
         }}
         cover={<ThemeBoard />}
         context={
-            <p>Screens mixed a third-party component library with their own one-off values, and those didn’t always match the designs. Every new screen could add another variation. The product couldn’t pause for a rebuild, so the system had to arrive underneath it, one area at a time. Parallel Review went first.</p>
+            <p>The product relied on a mix of a third-party component library and one-off styles, which led to inconsistencies across screens and gaps between design and code. Feature work couldn’t be paused for a rebuild, so the system was rolled out incrementally, starting with Parallel Review.</p>
         }
-        problem="How can three products share one look, without stopping work on any of them to get there?"
+        problem="How can we establish a shared visual language across three products without slowing down development?"
         brief={[
-            { title: "Tokens", description: "A screen asks for “secondary text” or “warning border”, never for a shade of grey. Type, spacing, corners, shadows and motion follow the same idea." },
-            { title: "Components", description: "Around fifty, from forms and menus to dialogs, navigation and data display. Each needs a live example in Storybook, so the library stays easy to browse." },
-            {
-                title: "Migration",
-                description:
-                    "In July the whole product moved to a new visual language. The old names kept working while each screen moved over. Then I removed them, and added checks that stop a retired or misspelled style before it ships.",
-            },
+            { title: "Tokens", description: "Semantic tokens for colour, typography, spacing, elevation and motion, with support for light and dark themes." },
+            { title: "Components", description: "Around 50 components, from forms and menus to navigation and data display, each documented in Storybook." },
+            { title: "Migration", description: "The product moved to the new visual language in July, with legacy tokens supported until every screen was migrated. Automated checks now prevent them from being reintroduced." },
         ]}
         screens={[
             {
-                title: "Colours named for their job",
-                description: "That’s what makes the dark theme work: the name stays the same and the value changes.",
+                title: "Semantic Tokens",
+                description: "Tokens are named by purpose rather than value, which allows the same components to adapt across themes and products.",
                 media: <Tokens />,
             },
             {
-                title: "One rule for menus",
-                description: (
-                    <>
-                        <p>Several kinds of menu had grown up side by side. I cut them to a small family with one rule: a dropdown for a plain list, a popover when the panel also holds something like search.</p>
-                        <br />
-                        <p>Most components are built on accessible open-source foundations, so keyboard and screen reader support comes with them.</p>
-                    </>
-                ),
+                title: "Menus & Popovers",
+                description: "Several overlapping menu patterns were consolidated into a small set with clear usage guidelines: dropdowns for simple lists, and popovers for richer content such as search. Accessibility was a priority, with keyboard and screen reader support built in through Radix UI.",
                 media: <Menus />,
             },
         ]}

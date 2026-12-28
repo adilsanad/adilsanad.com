@@ -14,7 +14,7 @@ const OnePage = () => (
         </svg>
         <div className="flex flex-col gap-3 px-6 py-10 md:p-10 rounded-[12px] border border-primary-500 bg-primary-100">
             <h2 className="font-averia-serif text-[1.8em] leading-tight">Ask Juris</h2>
-            <p className="text-lg text-neutral-500">Say what you need. The answer, table or document opens beside the chat.</p>
+            <p className="text-lg text-neutral-500">Research, drafting, review and analysis in one workspace.</p>
         </div>
     </div>
 );
@@ -32,10 +32,10 @@ const UnifiedAssistant = ({ isMobile }: { isMobile: boolean }) => (
                 { label: "React", color: "red" },
             ],
             description:
-                "Ask Juris is where lawyers start on Jurisphere, a legal AI platform. It replaced a set of separate tools with one conversation: research, drafting, tables and translations are all things it makes for you, with the sources kept beside them. I designed the screens and built most of the frontend.",
+                "Ask Juris is the core of Jurisphere, a legal AI platform. I led the design of the unified assistant, consolidating research, drafting and document review into a single conversational workspace, and built most of the frontend in React.",
             details: [
                 { label: "Role", value: "Design engineer" },
-                { label: "Worked with", value: "Engineers building the assistant itself" },
+                { label: "Worked with", value: "Engineering team" },
                 { label: "When", value: "June to December 2026" },
             ],
         }}
@@ -50,105 +50,73 @@ const UnifiedAssistant = ({ isMobile }: { isMobile: boolean }) => (
         }
         context={
             <>
-                <p>Every job on Jurisphere had its own page: research, document review, lists of dates, company filings, translation. A lawyer had to pick a tool before saying what they needed, and one matter often needs several.</p>
-                <p>I designed a single page to replace them. It started with research and document review, and is now taking in the other tools, so there are no tool pages left to choose from.</p>
+                <p>Jurisphere had grown into a set of separate tools, each with its own page and layout. Lawyers had to choose a tool before describing the task, and work on a single matter was often split across several of them.</p>
+                <p>The goal was to bring everything into one assistant, with the output of each tool opening as an artifact beside the chat.</p>
             </>
         }
-        problem="How can one conversation do the work of eight pages, and still let a lawyer check every answer?"
+        problem="How can we bring eight separate tools into one assistant, without losing the depth and traceability that legal work requires?"
         brief={[
-            { title: "Ask", description: "Say what you need in one box. Add files, switch on your firm’s knowledge, research or drafting, and the assistant picks the right tool for the rest." },
-            { title: "Follow", description: "A thorough answer takes time, so each step appears as it starts, in plain words, and stays above the answer as a record of what was checked." },
-            { title: "Check", description: "Lawyers can’t rely on a sentence they can’t trace. Answers, tables and documents all open in one panel beside the conversation, and lead back to the passage they came from." },
+            { title: "Consolidation", description: "A single entry point for every task. Files, sources and modes are set in the composer, and the assistant decides which tools to run." },
+            { title: "Transparency", description: "Longer agent runs needed clear feedback, so progress is shown as a live plan that stays with the answer as a record." },
+            { title: "Verification", description: "Legal work depends on traceability. Every answer, table and document links back to its source within the same side panel." },
         ]}
         screens={[
             {
-                title: "Eight doors, one job",
-                description: "Eight pages became one, so nobody has to choose a tool before they’ve said what they need.",
+                title: "Tool Consolidation",
+                description: "Eight standalone pages were consolidated into Ask Juris. Navigation is now centred around projects and recent work, with tools triggered directly from the conversation.",
                 media: <OnePage />,
             },
             {
-                title: "Two rows, two kinds of choice",
-                description: (
-                    <>
-                        <p>“Read these two pleadings and draft a reply” is one request here.</p>
-                        <br />
-                        <p>Inside the box is what it reads: your files and legal sources. Beneath it is how it works: speed, your firm’s knowledge, research and drafting. In a chat, the box shrinks to one line and the row beneath stays.</p>
-                        <br />
-                        <p>There are no shortcuts to other tools, because the assistant starts those itself.</p>
-                    </>
-                ),
-                media: <Shot src="/jurisphere/j-composer.svg" alt="The prompt box with two files attached, and Draft switched on in the row beneath" caption="Two pleadings attached and Draft switched on, in one request." />,
+                title: "Composer",
+                description: "The composer separates context from behaviour. Files and legal sources are added inside the input, while the mode, knowledge, research and drafting controls sit below it. In an active thread it collapses to a single line, keeping the focus on the conversation.",
+                media: <Shot src="/jurisphere/j-composer.svg" alt="The prompt box with two files attached, and Draft switched on in the row beneath" caption="Composer with attachments and Draft enabled" />,
             },
             {
-                title: "Show the work",
-                description: (
-                    <>
-                        <p>I replaced a pulsing dot with the assistant’s plan. Each step ticks off as it finishes, and opens to show the tools it called.</p>
-                        <br />
-                        <p>The motion is quiet, and it switches off for people who ask their device for less of it.</p>
-                    </>
-                ),
+                title: "Agent Reasoning",
+                description: "I replaced a generic loading state with a live plan of the agent’s steps, each expandable to show the underlying tool calls. Once complete, it collapses into a summary above the answer, so the process can be reviewed without getting in the way.",
                 media: (
                     <>
-                        <Shot src="/jurisphere/j-working.svg" alt="The assistant’s plan part way through: one step done, one running with its two searches listed, and two to come" caption="Working: the plan, with each tool call under its step." />
-                        <Shot src="/jurisphere/j-answer.svg" alt="The finished answer under one line saying how long it took and how many steps" caption="Done: the plan folds into one line above the answer." />
+                        <Shot src="/jurisphere/j-working.svg" alt="The assistant’s plan part way through: one step done, one running with its two searches listed, and two to come" caption="Live plan with tool calls" />
+                        <Shot src="/jurisphere/j-answer.svg" alt="The finished answer under one line saying how long it took and how many steps" caption="Collapsed summary above the final answer" />
                     </>
                 ),
             },
             {
-                title: "Tools became results",
+                title: "Tools as Artifacts",
                 description: (
-                    <>
-                        <p>A list of dates used to be a place you went. Now it’s something you ask for. Each result arrives as a card in the chat, whatever kind it is, and opens in the same panel.</p>
-                        <br />
-                        <p>The conversation carries on beside it, so the next question can be about the result itself.</p>
-                        <br />
-                        <p>
-                            Parallel Review, the biggest of these, has{" "}
-                            <Link className="underline underline-offset-4 hover:text-primary-500" to="/jurisphere-parallel-review">its own case study</Link>.
-                        </p>
-                    </>
+                    <p>
+                        Each tool’s output became an artifact: a card in the chat that opens in a side panel, where it can be refined through conversation. Parallel Review, the most complex of these, has{" "}
+                        <Link className="underline underline-offset-4 hover:text-primary-500" to="/jurisphere-parallel-review">its own case study</Link>.
+                    </p>
                 ),
                 media: (
                     <>
-                        <Shot src="/jurisphere/j-made.svg" alt="One request answered with six cards: key dates, a company profile, a parallel review, a translation, a redline and a draft" caption="One request, six results." />
-                        <Shot src="/jurisphere/j-dates.svg" alt="A timeline of seven key dates beside the chat, each with its source and page, and two of them marked" caption="List of Dates: ask about the timeline and the answer is marked on it." />
+                        <Shot src="/jurisphere/j-made.svg" alt="One request answered with six cards: key dates, a company profile, a parallel review, a translation, a redline and a draft" caption="Multiple artifacts generated from a single request" />
+                        <Shot src="/jurisphere/j-dates.svg" alt="A timeline of seven key dates beside the chat, each with its source and page, and two of them marked" caption="List of Dates, with results highlighted from the chat" />
                     </>
                 ),
             },
             {
-                title: "One frame, different contents",
-                description: (
-                    <>
-                        <p>Each tool had its own layout. Now they share the frame I designed for drafting and parallel review: tabs, a header, one row of actions and a switch between views.</p>
-                        <br />
-                        <p>Only the middle changes, to suit the job. A company fact carries the filing it came from, a translation lines up clause by clause, and a redline puts the risky changes first.</p>
-                    </>
-                ),
+                title: "Artifact Framework",
+                description: "All artifacts share a framework I first designed for drafting and parallel review, with consistent tabs, headers, actions and view controls. The content area adapts to the task, so new tools can be added without needing a layout of their own.",
                 media: (
                     <>
-                        <Shot src="/jurisphere/j-company.svg" alt="A company profile beside the chat: details, directors, charges and latest filings, each numbered to its source" caption="Company Profile: built from filings at MCA, India’s company registry." />
-                        <Shot src="/jurisphere/j-translation.svg" alt="A lease in Marathi and English side by side, with clause 4 marked in both" caption="Translation: the same clause, marked in both languages." />
-                        <Shot src="/jurisphere/j-redline.svg" alt="A contract with additions and deletions marked, beside a list of changes that shift risk" caption="Redline: what changed, sorted by what it costs you." />
+                        <Shot src="/jurisphere/j-company.svg" alt="A company profile beside the chat: details, directors, charges and latest filings, each numbered to its source" caption="Company Profile, based on MCA filings" />
+                        <Shot src="/jurisphere/j-translation.svg" alt="A lease in Marathi and English side by side, with clause 4 marked in both" caption="Translation, aligned by clause" />
+                        <Shot src="/jurisphere/j-redline.svg" alt="A contract with additions and deletions marked, beside a list of changes that shift risk" caption="Redline, with changes grouped by risk" />
                     </>
                 ),
             },
             {
-                title: "Every answer can be checked",
-                description: (
-                    <>
-                        <p>Sources used to be repeated under each reply. I gathered them into one panel for the whole conversation, grouped by type with duplicates removed.</p>
-                        <br />
-                        <p>As you scroll, the sources behind the answer on screen stay clear and the rest fade back.</p>
-                    </>
-                ),
+                title: "Sources & Citations",
+                description: "Sources were previously repeated under every reply. I consolidated them into a single panel for the whole thread, grouped by type and synced to the answer in view. Each citation opens the source at the exact passage.",
                 media: (
                     <>
-                        <Shot src="/jurisphere/j-sources.svg" alt="An answer with five judgments and statutes listed in the sources panel" caption="Every source behind one answer, listed beside it." />
+                        <Shot src="/jurisphere/j-sources.svg" alt="An answer with five judgments and statutes listed in the sources panel" caption="Sources panel for the active answer" />
                         <Shot
                             src="/jurisphere/j-judgment.svg"
                             alt="A judgment open beside the answer with the cited passage highlighted"
-                            caption="Choose a citation and the judgment opens at the passage. The judgment shown is public."
+                            caption="Cited passage highlighted in the judgment"
                         />
                     </>
                 ),

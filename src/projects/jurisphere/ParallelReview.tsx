@@ -14,71 +14,59 @@ const ParallelReview = ({ isMobile }: { isMobile: boolean }) => (
                 { label: "React", color: "red" },
             ],
             description:
-                "Put the same questions to a whole folder of agreements and read the answers in one table. It’s the largest of the results the assistant can make, and I’m redesigning it to open right beside the chat. I designed the screens and built most of the frontend. The link above is a public tour of the earlier version.",
+                "Parallel Review runs the same questions across a large set of contracts and brings the answers into a single table. I’m currently redesigning it as an artifact within the Unified Assistant, and have designed the full experience and built most of the frontend. The live link is a tour of the earlier version.",
             details: [
                 { label: "Role", value: "Design engineer" },
-                { label: "Worked with", value: "Engineers who built the review engine" },
+                { label: "Worked with", value: "Engineering team" },
                 { label: "When", value: "April 2026 to now" },
             ],
         }}
         cover={<img className="w-full h-auto" src="/jurisphere/p-table.svg" width={1440} height={900} alt="A chat on the left and, beside it, a table with one agreement per row and one question per column" />}
         context={
             <>
-                <p>In due diligence, a lawyer may need the same dozen facts from every contract in a data room. Parallel Review already did that, but on a separate page, with its own setup and its own chat.</p>
+                <p>Due diligence often involves pulling the same details from every contract in a data room. Parallel Review already supported this, but as a standalone tool with its own setup and chat, disconnected from the rest of the workflow.</p>
                 <p>
-                    The <Link className="underline underline-offset-4 hover:text-primary-500" to="/jurisphere-assistant">Unified Assistant</Link> was replacing separate tools with results that open beside the chat. This was the hardest one to
-                    move: a table that can run to hundreds of answers, each of which has to be checked.
+                    As part of the move to the <Link className="underline underline-offset-4 hover:text-primary-500" to="/jurisphere-assistant">Unified Assistant</Link>, it was redesigned as an artifact. It was the most complex tool to
+                    bring over, given the density of the table and the need to verify every answer.
                 </p>
             </>
         }
-        problem="How can a lawyer question a whole folder of contracts without leaving the conversation they’re already in?"
+        problem="How can we bring large-scale contract review into the assistant, while keeping it easy to scan, verify and build on?"
         brief={[
-            { title: "Ask", description: "Say what you need to know in a sentence. The assistant suggests the questions and the documents, and you can change either before anything runs." },
-            { title: "Check", description: "Every cell opens into a full answer, and every answer leads back to the clause it came from. The table stays in view throughout." },
-            { title: "Continue", description: "The assistant can read the finished table and change it, so a follow-up question or a new column is one more message." },
+            { title: "Setup", description: "Users describe what they need, and the assistant prepares the questions and document set for them to edit before running." },
+            { title: "Verification", description: "Each cell expands into a full answer with citations, while the table stays in view." },
+            { title: "Iteration", description: "The assistant can read and update the table, so follow-up questions and new columns are handled directly from the chat." },
         ]}
         screens={[
             {
-                title: "Ask in a sentence",
-                description: "The assistant turns a request into a list of questions and a set of documents. You can edit both first.",
-                media: <Shot src="/jurisphere/p-ask.svg" alt="A card listing suggested questions and ticked documents, with a Start Review button" caption="Nothing starts until you’ve checked the questions." />,
+                title: "Review Setup",
+                description: "Setup was simplified to a single request. The assistant suggests the questions and documents, and users can adjust both before starting the review.",
+                media: <Shot src="/jurisphere/p-ask.svg" alt="A card listing suggested questions and ticked documents, with a Start Review button" caption="Suggested questions and documents" />,
             },
             {
-                title: "Room for the table",
-                description: (
-                    <>
-                        <p>A table needs more width than a document, so the panel widens when a review is open and goes back when you leave it. Rows are numbered like a spreadsheet, and document names stay pinned.</p>
-                        <br />
-                        <p>I kept the surface quiet. Moving, pinning and hiding a column all live in its menu, and you can switch to reading one document at a time.</p>
-                    </>
-                ),
+                title: "Table View",
+                description: "The panel expands to give the table more room, with numbered rows and pinned document names for easier scanning. Column actions are grouped into one menu to reduce clutter, and a document view allows for reviewing one contract at a time.",
                 media: (
                     <>
-                        <Shot corner src="/jurisphere/p-menu.svg" alt="A menu open on a column header" caption="Everything you can do to a question, in one menu." />
-                        <Shot src="/jurisphere/p-bydoc.svg" alt="One agreement with its answers listed below each other" caption="The same review, one document at a time." />
+                        <Shot corner src="/jurisphere/p-menu.svg" alt="A menu open on a column header" caption="Column actions" />
+                        <Shot src="/jurisphere/p-bydoc.svg" alt="One agreement with its answers listed below each other" caption="Document view" />
                     </>
                 ),
             },
             {
-                title: "The full answer",
-                description: (
-                    <>
-                        <p>A cell holds the short answer. The full one was harder to place. I tried a side panel, which was cramped, and a dialog, which hid the table. A sheet that pulls up from the bottom kept both in view.</p>
-                        <br />
-                        <p>The question comes first, then the answer in a sentence, then the reasoning.</p>
-                    </>
-                ),
-                media: <Shot src="/jurisphere/p-sheet.svg" alt="A sheet over the lower half of the table showing one question and its answer" caption="The table stays visible behind the answer." />,
+                title: "Answer Details",
+                description: "Cells show a short answer, with the full reasoning one click away. I explored a side panel and a modal, but the first was too cramped and the second hid the table. A bottom sheet gave the answer enough space while keeping the table in context.",
+                media: <Shot src="/jurisphere/p-sheet.svg" alt="A sheet over the lower half of the table showing one question and its answer" caption="Full answer in a bottom sheet" />,
             },
             {
-                title: "Back to the clause",
-                description: "A lawyer can’t sign off on an answer they can’t trace. Each citation opens the agreement at the clause it came from.",
-                media: <Shot src="/jurisphere/p-clause.svg" alt="An agreement open with clause 14.2 highlighted" caption="The citation opens clause 14.2, marked." />,
+                title: "Citations",
+                description: "Each citation opens the contract at the relevant clause, so findings can be verified without leaving the review.",
+                media: <Shot src="/jurisphere/p-clause.svg" alt="An agreement open with clause 14.2 highlighted" caption="Cited clause highlighted in the contract" />,
             },
             {
-                title: "Keep talking",
-                description: "Ask a question that runs across every contract, or ask for a new column, and it fills in while you carry on.",
-                media: <Shot src="/jurisphere/p-follow.svg" alt="The chat adding a question about liability caps while a new column fills in" caption="A new question, added from the chat." />,
+                title: "Follow-ups",
+                description: "Users can ask questions across the full set of contracts or add new columns from the chat. Answers fill in progressively, so work can continue in the meantime.",
+                media: <Shot src="/jurisphere/p-follow.svg" alt="The chat adding a question about liability caps while a new column fills in" caption="Adding a column from the chat" />,
             },
         ]}
         next={{ title: "Unified Assistant", link: "/jurisphere-assistant" }}
