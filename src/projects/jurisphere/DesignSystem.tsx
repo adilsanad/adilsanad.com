@@ -27,13 +27,8 @@ const ThemeBoard = () => {
     );
 };
 
-/** The families of colour, blended into each other. The exact values stay with Jurisphere. */
-const COLOURS = [
-    { name: "Surfaces", use: "Pages, cards and nested areas", blend: "#fbfaf9, #efece8 40%, #c9c3bb 72%, #8d867d", ink: "#2f2f2f" },
-    { name: "Actions", use: "Buttons, links and selection", blend: "#1a2a50, #2c4a8c 40%, #6d92e0 78%, #a9c2f6", ink: "#ffffff" },
-    { name: "Status", use: "Success, warning and error", blend: "#dcf3de, #e9f2d0 30%, #fbe9c6 58%, #f8d3c8", ink: "#3f3f3f" },
-    { name: "Data", use: "Charts and tags", blend: "#c3cfec, #d3c9ea 30%, #ebcdd6 54%, #f1dcc4 76%, #cfe3d6", ink: "#3f3f3f" },
-];
+/** The primary scale from dark to light. It's approximate, as the exact values stay with Jurisphere. */
+const PRIMARY = "linear-gradient(var(--angle) in oklab, #131f3a, #223f80 26%, #2f5fd0 50%, #6f98ee 72%, #b2c8f6 88%, #e6edfc)";
 
 const APPS = [
     { name: "Web app", use: "Core platform" },
@@ -41,16 +36,12 @@ const APPS = [
     { name: "Translation app", use: "Legal document translation" },
 ];
 
-/** The colour families, and the three apps that share them. */
+/** The primary scale, and the three apps that share it. */
 const Tokens = () => (
     <div className="flex flex-col gap-4 max-md:mx-6 p-6 md:p-12 rounded-[16px] bg-tint text-base">
-        <div className="grid md:grid-cols-2 gap-4">
-            {COLOURS.map(({ name, use, blend, ink }) => (
-                <div key={name} className="flex flex-col min-h-40 md:min-h-52 p-6 rounded-[12px]" style={{ background: `linear-gradient(112deg in oklab, ${blend})`, color: ink }}>
-                    <b className="font-medium text-xl">{name}</b>
-                    {use}
-                </div>
-            ))}
+        <div className="[--angle:170deg] md:[--angle:100deg] flex flex-col min-h-52 md:min-h-72 p-6 md:p-8 rounded-[12px] text-white" style={{ background: PRIMARY }}>
+            <b className="font-medium text-xl">Primary</b>
+            Buttons, links and selection
         </div>
         <div className="grid md:grid-cols-3 gap-4">
             {APPS.map(({ name, use }) => (
