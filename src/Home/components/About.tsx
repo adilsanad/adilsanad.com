@@ -53,7 +53,7 @@ const About = () => (
                     <p>Where I work now</p>
                     <h3><Link to="/jurisphere-assistant">Jurisphere</Link></h3>
                     <p><b>Design Engineer</b>, since April 2026</p>
-                    <p>Legal AI. I do the UI, UX, design system and most of the frontend.</p>
+                    <p>Legal AI. I handle UI, UX and the design system, plus some frontend.</p>
                 </div>
             </div>
         </div>
