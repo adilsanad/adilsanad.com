@@ -27,6 +27,12 @@ const IDLE_SPIN = 0.6;
 /** The spring that opens the glass into the hero. It pulls in a little first, then swells past full size and settles. */
 const SPRING = { stiffness: 58, damping: 8.6, pull: -2 };
 
+/** How the work is laid out on wide screens: one card at a time, or two to a row. */
+export type View = "row" | "grid";
+
+/** The grid: its widest, the room beside it for the toggle, the space under each caption, and seconds to change layout. */
+const GRID = { width: 1240, side: 84, below: 44, change: 0.85 };
+
 export interface Landing {
     /** Tells the loader how much has arrived, from 0 to 1. */
     progress: (share: number) => void;
@@ -34,6 +40,8 @@ export interface Landing {
     open: () => void;
     /** The project being looked at, if any, so a new layout can start from the same one. */
     card: () => number | null;
+    /** Moves the cards into the other layout, staying on the same project. */
+    setView: (view: View) => void;
     stop: () => void;
 }
 
@@ -198,9 +206,10 @@ interface Options {
     column: boolean;
     /** The project to start at, if the layout changed while someone was looking at it. */
     card: number | null;
+    view: View;
 }
 
-export const startLanding = (root: HTMLElement, { still, loading, column, card }: Options): Landing => {
+export const startLanding = (root: HTMLElement, { still, loading, column, card, view }: Options): Landing => {
     const wheel = createTitleWheel(root, still);
     const heroGlow = root.querySelector<HTMLCanvasElement>(".aurora")!;
     const heroAurora = createAurora(heroGlow);
@@ -215,6 +224,7 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
             progress: () => {},
             open: measure,
             card: () => null,
+            setView: () => {},
             stop: () => {
                 running = false;
                 window.removeEventListener("resize", measure);
@@ -225,6 +235,8 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     }
 
     const stage = root.querySelector<HTMLElement>(".stage")!;
+    const track = root.querySelector<HTMLElement>(".track")!;
+    const toggle = root.querySelector<HTMLElement>(".view-toggle");
     const rowStart = root.querySelector<HTMLElement>(".row-start");
     const words = root.querySelector<HTMLElement>(".words")!;
     const glass = root.querySelector<HTMLElement>(".glass")!;
@@ -249,6 +261,18 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     let tileWidth = 0;
     let gap = 0;
     let tall = false;
+    /** The grid's size: a card's width, the gap beside it, the first row's top, and the distance between rows. */
+    let grid = { width: 0, card: 0, gap: 0, top: 0, pitch: 1 };
+    /** How far the page scrolls while the stage is pinned. */
+    let travel = 0;
+    /** 0 in a row and 1 in a grid. The card in view at the change goes first, and the others follow. */
+    let gridded = view === "grid" ? 1 : 0;
+    let leader = 0;
+    /** The card at the middle of the row, and how far down the grid is. Each waits where it was while the other is showing. */
+    let pan = 0;
+    let shift = 0;
+    /** The card the grid was opened from, until it is scrolled. */
+    let opener: { card: number; shift: number } | null = null;
     let spots = WIDE;
     let cardTops: number[] = [];
     let current: number | null = null;
@@ -270,11 +294,42 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     let opening = false;
     let placed = false;
 
-    const row = column ? null : stepThroughRow(stage, () => ({ start: vh * ROW_AT, step: (vh * ROW_SCROLL) / last, last }));
+    const startRow = () => stepThroughRow(stage, () => ({ start: vh * ROW_AT, step: (vh * ROW_SCROLL) / last, last }));
+    let row = column || view === "grid" ? null : startRow();
 
     const floatWidth = ({ width }: Spot) => Math.min(width * vw, width * vh * (tall ? 0.64 : 1.75));
 
     const centre = (index: number) => cards[index].scrollIntoView({ block: "center", behavior: "instant" });
+
+    const measureGrid = () => {
+        const width = Math.min(GRID.width, vw - GRID.side * 2);
+        const between = clamp(vw * 0.03, 22, 44);
+        const cardWidth = (width - between) / 2;
+        stage.style.setProperty("--cap-width", `${cardWidth}px`);
+        stage.style.setProperty("--cap-scale", String(tileWidth / cardWidth));
+        const captions = tiles.map(({ element, caption }) => {
+            const was = element.classList.contains("in-grid");
+            element.classList.add("in-grid");
+            const height = caption!.offsetHeight;
+            element.classList.toggle("in-grid", was);
+            return height;
+        });
+        grid = {
+            width,
+            card: cardWidth,
+            gap: between,
+            top: vh * 0.455 - tileWidth * 0.3125,
+            pitch: cardWidth * 0.625 + Math.max(...captions) + GRID.below,
+        };
+        setTravel();
+    };
+    const setTravel = () => {
+        const rows = Math.ceil(tiles.length / 2);
+        travel = view === "grid" ? Math.max(0, grid.top + rows * grid.pitch - vh) : vh * ROW_SCROLL;
+        track.style.height = `${vh * (ROW_AT + 1) + travel}px`;
+    };
+    /** Scrolls the grid so that this card's row is at the top. */
+    const goToRow = (index: number) => window.scrollTo({ top: vh * ROW_AT + Math.min(travel, Math.floor(index / 2) * grid.pitch), behavior: "instant" });
 
     const measure = () => {
         if (!running) return;
@@ -290,6 +345,7 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
             tile.width = column ? floatWidth(spots[i]) : tileWidth;
             tile.element.style.width = `${tile.width}px`;
         });
+        if (!column) measureGrid();
         if (rowStart) rowStart.style.top = `${vh * ROW_AT}px`;
         // A column gets much longer or shorter when a phone is turned, so keep the same project on screen.
         if (column && turned && current !== null) centre(current);
@@ -298,13 +354,23 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     };
 
     const placeTiles = (time: number, screens: number, dt: number) => {
-        const pan = clamp((screens - ROW_AT) / ROW_SCROLL) * last;
-        const rowY = vh * (0.455 + Math.max(0, ROW_AT - screens));
+        const below = vh * Math.max(0, ROW_AT - screens);
+        const rowY = vh * 0.455 + below;
+        if (toggle) {
+            const shown = clamp((screens - ROW_AT + 0.12) / 0.1);
+            const beside = mix(tileWidth / 2 + gap / 2, grid.width / 2 + GRID.side / 2, smooth(gridded));
+            toggle.style.opacity = String(shown);
+            toggle.style.visibility = shown ? "" : "hidden";
+            toggle.style.transform = `translate(${vw / 2 + beside}px, ${grid.top + below}px) translateX(-50%)`;
+        }
 
         tiles.forEach((tile, i) => {
             const { element, pic, shade, caption, width } = tile;
             const spot = spots[i] as Spot | undefined;
-            const rowX = vw / 2 + (i - pan) * (tileWidth + gap);
+            const moved = column ? 0 : smooth(clamp(gridded * 1.3 - Math.min(5, Math.abs(i - leader)) * 0.06));
+            const homeX = mix(vw / 2 + (i - pan) * (tileWidth + gap), vw / 2 + (i % 2 ? 0.5 : -0.5) * (grid.card + grid.gap), moved);
+            const homeY = mix(rowY, grid.top + grid.card * 0.3125 + Math.floor(i / 2) * grid.pitch - shift + below, moved);
+            const homeSize = mix(1, grid.card / width, moved);
             // Each tile drops a beat after the one before it.
             const progress = clamp((screens - 0.03 - Math.min(i, 5) * 0.035) / 0.86);
             const landed = smooth(progress);
@@ -313,22 +379,24 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
             tile.lift += tile.liftSpeed * dt;
             const lift = tile.lift * afloat;
 
-            let x = rowX;
-            let y = rowY;
-            let size = 1;
+            let x = homeX;
+            let y = homeY;
+            let size = homeSize;
             let tilt = 0;
             if (spot) {
                 const phase = time / 1000 + i * 1.9;
-                x = mix(spot.x * vw + Math.sin(phase * 0.5) * 8 + Math.sin(phase * 0.23) * 6 - drift.x * 40, rowX, landed);
-                y = mix(spot.y * vh + Math.sin(phase * 0.68) * 13 - drift.y * 30, rowY, landed) - lift * LIFT.rise;
+                x = mix(spot.x * vw + Math.sin(phase * 0.5) * 8 + Math.sin(phase * 0.23) * 6 - drift.x * 40, homeX, landed);
+                y = mix(spot.y * vh + Math.sin(phase * 0.68) * 13 - drift.y * 30, homeY, landed) - lift * LIFT.rise;
                 tilt = afloat * (spot.tilt + Math.sin(phase * 0.42) * 1.5) + Math.sin(Math.PI * progress) * spot.tilt * 0.9;
-                size = mix(floatWidth(spot) / width, 1, landed) * (1 + lift * LIFT.grow);
+                size = mix(floatWidth(spot) / width, homeSize, landed) * (1 + lift * LIFT.grow);
             }
 
             element.style.transform = `translate(${x - width / 2}px, ${y - width * 0.3125}px) rotate(${tilt}deg) scale(${size})`;
             // In front of the gears and the glass, which sit at 20 in landing.css. A raised tile comes out over the others, just under the header.
             element.style.zIndex = String(lift > 0.35 ? 29 : 20 + PROJECTS.length - i);
-            element.style.visibility = Math.abs(x - vw / 2) > vw / 2 + width * size * 0.7 ? "hidden" : "";
+            // A row of the grid just off the screen stays, so the Tab key can reach it.
+            const away = moved > 0 && (y < -grid.pitch * 1.6 || y > vh + grid.pitch * 1.1);
+            element.style.visibility = away || Math.abs(x - vw / 2) > vw / 2 + width * size * 0.7 ? "hidden" : "";
             if (spot) {
                 // The label is its own element, so the gears can't blur it, and it stays the same size as the tile grows.
                 const label = labels[i];
@@ -344,7 +412,13 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
             }
             pic.style.setProperty("--r", `${14 / size}px`);
             if (shade) shade.style.opacity = String(afloat * 0.42 + lift * 0.25);
-            if (caption) caption.style.opacity = String(clamp((progress - 0.86) / 0.14) * clamp(1.5 - Math.abs(i - pan) * 1.7));
+            if (caption) {
+                // The caption is set differently in the grid, so it fades out and back in on the way.
+                const inGrid = moved > 0.5;
+                if (element.classList.contains("in-grid") !== inGrid) element.classList.toggle("in-grid", inGrid);
+                const shown = inGrid ? clamp((moved - 0.7) / 0.3) : clamp(1 - moved * 3) * clamp(1.5 - Math.abs(i - pan) * 1.7);
+                caption.style.opacity = String(clamp((progress - 0.86) / 0.14) * shown);
+            }
         });
     };
 
@@ -382,14 +456,19 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     const paintAuroras = (time: number, screens: number) => {
         if (show(heroGlow, 1 - clamp((screens - 0.5) / 0.9))) heroAurora.paint(time);
         if (!rowGlow) return;
-        const amount = clamp((screens - 0.55) / 0.6) * (1 - clamp((screens - ROW_AT - ROW_SCROLL - 0.2) / 0.7));
-        if (show(rowGlow, amount)) rowAurora!.paint(time, clamp((screens - ROW_AT) / ROW_SCROLL) * last);
+        const amount = clamp((screens - 0.55) / 0.6) * (1 - clamp((screens - ROW_AT - travel / vh - 0.2) / 0.7));
+        if (show(rowGlow, amount)) rowAurora!.paint(time, mix(pan, travel ? (shift / travel) * last : 0, view === "grid" ? smooth(gridded) : 0));
     };
 
     /** The project in the middle of the screen. */
     const findCard = (screens: number) => {
         if (screens < 0.6) return null;
-        if (!column) return screens > ROW_AT + ROW_SCROLL + 0.5 ? null : Math.round(clamp((screens - ROW_AT) / ROW_SCROLL) * last);
+        if (!column) {
+            if (screens > ROW_AT + travel / vh + 0.5) return null;
+            if (view === "row") return Math.round(pan);
+            if (opener && Math.abs(opener.shift - shift) < 8) return opener.card;
+            return Math.min(last, Math.round(shift / grid.pitch) * 2);
+        }
         const below = cardTops.findIndex((top) => top > (screens + 0.5) * vh);
         return below < 0 ? (screens * vh > cardTops[last] + vh * 0.6 ? null : last) : Math.max(0, below - 1);
     };
@@ -414,11 +493,15 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
         drift.y += (pointer.y - drift.y) * follow;
 
         const screens = scroll / vh;
+        const pinned = scroll - vh * ROW_AT;
+        if (view === "row") pan = clamp(pinned / (vh * ROW_SCROLL)) * last;
+        else shift = clamp(pinned, 0, travel);
+        gridded = clamp(gridded + (view === "grid" ? dt : -dt) / GRID.change);
         current = findCard(screens);
         paintAuroras(time, screens);
         // In a column the page scrolls the whole hero, so its tiles only float, and rest once it is out of sight.
         const along = column ? 0 : screens;
-        const inView = window.scrollY < vh * (column ? 1.1 : ROW_AT + ROW_SCROLL + 1.1);
+        const inView = window.scrollY < vh * (column ? 1.1 : ROW_AT + 1.1) + travel;
         if (inView || !placed) placeTiles(time, along, dt);
         if (opening) {
             openSpeed += ((1 - opened) * SPRING.stiffness - openSpeed * SPRING.damping) * dt;
@@ -455,7 +538,9 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     // Tabbing to a project brings it to the middle of the row.
     const onFocus = (event: FocusEvent) => {
         const index = tiles.findIndex(({ element }) => element === event.target);
-        if (index >= 0 && tiles[index].element.matches(":focus-visible")) row?.goTo(index);
+        if (index < 0 || !tiles[index].element.matches(":focus-visible")) return;
+        if (row) row.goTo(index);
+        else if (!column) goToRow(index);
     };
 
     const resize = new ResizeObserver(measure);
@@ -468,6 +553,7 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     measure();
     if (card !== null) {
         if (row) row.goTo(card);
+        else if (!column) goToRow(card);
         else centre(card);
         scroll = window.scrollY;
     }
@@ -483,6 +569,27 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
             openSpeed = SPRING.pull;
         },
         card: () => current,
+        setView: (next) => {
+            if (column || next === view) return;
+            const card = current ?? 0;
+            view = next;
+            leader = card;
+            row?.destroy();
+            row = null;
+            setTravel();
+            if (next === "grid") {
+                goToRow(card);
+                shift = clamp(window.scrollY - vh * ROW_AT, 0, travel);
+                opener = { card, shift };
+            } else {
+                row = startRow();
+                row.goTo(card);
+                pan = card;
+            }
+            // The page has jumped, but the cards travel from where they were.
+            scroll = window.scrollY;
+            scrollSpeed = 0;
+        },
         stop: () => {
             running = false;
             cancelAnimationFrame(request);

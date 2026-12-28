@@ -56,3 +56,5 @@ export const SunIcon = icon(
     LINES
 );
 export const MoonIcon = icon("0 0 24 24", <path d="M20.2 14.4A8.6 8.6 0 0 1 9.6 3.8a8.6 8.6 0 1 0 10.6 10.6Z" />, LINES);
+export const RowIcon = icon("0 0 24 24", <path d="M6.8 5.5h10.4v13H6.8zM2.6 8v8M21.4 8v8" />, LINES);
+export const GridIcon = icon("0 0 24 24", <path d="M4 4.5h6.4v6H4zM13.6 4.5H20v6h-6.4zM4 13.5h6.4v6H4zM13.6 13.5H20v6h-6.4z" />, LINES);

@@ -2,15 +2,18 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { FIRST_IMAGES, FLOATING, JOB_TITLES, LATER_IMAGES, PROJECTS, Project } from "./content";
 import { SiteFooter, SiteNav } from "../ds";
-import { Landing, startLanding } from "./landing";
+import { Landing, startLanding, View } from "./landing";
 import { preload, preloadWhenIdle } from "../utils/preload";
 import GlassPinwheel from "./components/GlassPinwheel";
 import OuterGears from "./components/OuterGears";
+import ViewToggle from "./components/ViewToggle";
 import About from "./components/About";
 import "./landing.css";
 
 /** Stays true after the first load, so coming back to the home page skips the loader. */
 let hasLoaded = false;
+/** The layout last chosen for the work, so it is the same on the way back from a project. */
+let lastView: View = "row";
 
 /** CSS custom properties, which React's style type doesn't know about. */
 const vars = (values: Record<`--${string}`, string>) => values as CSSProperties;
@@ -102,12 +105,18 @@ function Home() {
     const floating = small ? FLOATING_SMALL : FLOATING;
 
     const landing = useRef<Landing | null>(null);
+    const [view, setView] = useState(lastView);
+    const changeView = (next: View) => {
+        lastView = next;
+        setView(next);
+        landing.current?.setView(next);
+    };
     const [returning] = useState(hasLoaded);
     const [ready, setReady] = useState(hasLoaded);
 
     useEffect(() => {
         const card = landing.current?.card() ?? null;
-        landing.current = startLanding(root.current!, { still: reducedMotion, loading: !hasLoaded, column: small, card });
+        landing.current = startLanding(root.current!, { still: reducedMotion, loading: !hasLoaded, column: small, card, view: lastView });
         return () => landing.current?.stop();
     }, [reducedMotion, small]);
 
@@ -147,6 +156,7 @@ function Home() {
                         {inRow && <i className="row-start" id="work" />}
                         <div className="stage">
                             <OuterGears />
+                            {inRow && <ViewToggle view={view} onChange={changeView} />}
                             {(inRow ? PROJECTS : PROJECTS.slice(0, floating)).map((project, index) => (
                                 <Tile key={project.title} project={project} index={index} inRow={inRow} />
                             ))}
