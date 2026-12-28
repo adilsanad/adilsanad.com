@@ -31,6 +31,8 @@ export interface Landing {
     progress: (share: number) => void;
     /** Opens the loader into the page. */
     open: () => void;
+    /** The project being looked at, if any, so a new layout can start from the same one. */
+    card: () => number | null;
     stop: () => void;
 }
 
@@ -41,32 +43,38 @@ interface Spot {
     width: number;
     /** Tilt in degrees. */
     tilt: number;
-    /** 0 floats between the two outer gears, 1 in front of both. */
-    level: 0 | 1;
     /** The corner of the tile its label lines up with. */
     label: "top left" | "top right" | "bottom left" | "bottom right";
 }
 
-/** How strongly tiles at each level follow the pointer. Nearer ones move more. */
-const DEPTH = [0.7, 1.35];
 /** The spring that raises a floating tile under the pointer, and how far it goes: pixels up, and extra size. */
 const LIFT = { stiffness: 260, damping: 21, rise: 12, grow: 0.09 };
 
-// Where the first five projects float. Listed left to right, so their paths down to the row don't cross.
+// Where the first projects float, in the order they have in the row. The second and third swap sides on their way down:
+// each tile stays behind the ones before it, so the third passes behind.
 const WIDE: Spot[] = [
-    { x: 0.135, y: 0.33, width: 0.245, tilt: -7, level: 1, label: "bottom left" },
-    { x: 0.195, y: 0.8, width: 0.19, tilt: 4, level: 0, label: "bottom left" },
-    { x: 0.715, y: 0.9, width: 0.185, tilt: -5, level: 0, label: "top right" },
-    { x: 0.79, y: 0.21, width: 0.175, tilt: 6, level: 0, label: "bottom right" },
-    { x: 0.88, y: 0.575, width: 0.235, tilt: -4, level: 1, label: "top right" },
+    { x: 0.135, y: 0.33, width: 0.245, tilt: -7, label: "bottom left" },
+    { x: 0.775, y: 0.885, width: 0.185, tilt: -5, label: "top right" },
+    { x: 0.178, y: 0.8, width: 0.19, tilt: 4, label: "bottom left" },
+    { x: 0.79, y: 0.21, width: 0.175, tilt: 6, label: "bottom right" },
+    { x: 0.88, y: 0.575, width: 0.235, tilt: -4, label: "top right" },
 ];
 const TALL: Spot[] = [
-    { x: 0.24, y: 0.215, width: 0.44, tilt: -6, level: 1, label: "top right" },
-    { x: 0.13, y: 0.795, width: 0.38, tilt: -7, level: 0, label: "bottom right" },
-    { x: 0.47, y: 0.9, width: 0.34, tilt: 4, level: 0, label: "bottom left" },
-    { x: 0.84, y: 0.235, width: 0.37, tilt: 7, level: 0, label: "top left" },
-    { x: 0.81, y: 0.81, width: 0.45, tilt: -4, level: 1, label: "bottom left" },
+    { x: 0.24, y: 0.215, width: 0.44, tilt: -6, label: "top right" },
+    { x: 0.13, y: 0.795, width: 0.38, tilt: -7, label: "bottom right" },
+    { x: 0.47, y: 0.9, width: 0.34, tilt: 4, label: "bottom left" },
+    { x: 0.84, y: 0.235, width: 0.37, tilt: 7, label: "top left" },
+    { x: 0.81, y: 0.81, width: 0.45, tilt: -4, label: "bottom left" },
 ];
+
+/** Phones float only the newest three, around a smaller glass. */
+const SMALL: Spot[] = [
+    { x: 0.31, y: 0.19, width: 0.44, tilt: -5, label: "bottom left" },
+    { x: 0.25, y: 0.83, width: 0.38, tilt: 5, label: "bottom left" },
+    { x: 0.74, y: 0.87, width: 0.4, tilt: -5, label: "bottom right" },
+];
+/** A phone on its side. The first tile sits lower, clear of the header. */
+const SHORT: Spot[] = WIDE.slice(0, SMALL.length).map((spot, i) => (i ? spot : { ...spot, y: 0.43 }));
 
 /** The wheel of job titles, and the glass that grows and shrinks to fit the active one. */
 const createTitleWheel = (root: HTMLElement, still: boolean) => {
@@ -113,9 +121,15 @@ const createTitleWheel = (root: HTMLElement, still: boolean) => {
     const settle = () => {
         // The smallest the glass can go while the blurb still fits inside it.
         const outer = glass.getBoundingClientRect();
-        const inner = blurb.getBoundingClientRect();
-        const below = inner.bottom - outer.top - outer.height / 2;
-        smallest = clamp((Math.hypot(inner.width / 2, below) + 12) / ((glass.offsetWidth / 2) * 0.93), 0.84, 0.93);
+        const middle = outer.top + outer.height / 2;
+        const reach = [...blurb.children].map((line) => {
+            // The words themselves, as a balanced paragraph is wider than its lines.
+            const range = document.createRange();
+            range.selectNodeContents(line);
+            const { width, bottom } = range.getBoundingClientRect();
+            return Math.hypot(width / 2, bottom - middle);
+        });
+        smallest = clamp((Math.max(...reach) + 12) / ((glass.offsetWidth / 2) * 0.93), 0.84, 1);
         width = widths[active()];
         speed = applied = 0;
         applyWidth();
@@ -174,26 +188,19 @@ const createTitleWheel = (root: HTMLElement, still: boolean) => {
     return { measure, tick, angle: () => angle, destroy: () => button.removeEventListener("click", onClick) };
 };
 
-/** The header shows at the top of the page and whenever you scroll back up. */
-const watchHeader = (root: HTMLElement) => {
-    const bar = root.querySelector<HTMLElement>(".bar")!;
-    let last = window.scrollY;
-    const onScroll = () => {
-        const y = Math.max(0, window.scrollY);
-        if (y < 24) bar.classList.remove("away");
-        else if (Math.abs(y - last) < 6) return;
-        else bar.classList.toggle("away", y > last);
-        last = y;
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-};
-
 /** Starts the page moving, as a loader first if there is something to wait for. */
-export const startLanding = (root: HTMLElement, { still, loading }: { still: boolean; loading: boolean }): Landing => {
+interface Options {
+    /** Reduced motion: nothing moves by itself. */
+    still: boolean;
+    loading: boolean;
+    /** Small screens: the hero scrolls away with its tiles, and the work is an ordinary column below it. */
+    column: boolean;
+    /** The project to start at, if the layout changed while someone was looking at it. */
+    card: number | null;
+}
+
+export const startLanding = (root: HTMLElement, { still, loading, column, card }: Options): Landing => {
     const wheel = createTitleWheel(root, still);
-    const stopHeader = watchHeader(root);
     let running = true;
 
     if (still) {
@@ -204,27 +211,29 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
         return {
             progress: () => {},
             open: measure,
+            card: () => null,
             stop: () => {
                 running = false;
                 window.removeEventListener("resize", measure);
                 wheel.destroy();
-                stopHeader();
             },
         };
     }
 
     const stage = root.querySelector<HTMLElement>(".stage")!;
-    const rowStart = root.querySelector<HTMLElement>(".row-start")!;
+    const rowStart = root.querySelector<HTMLElement>(".row-start");
     const words = root.querySelector<HTMLElement>(".words")!;
     const glass = root.querySelector<HTMLElement>(".glass")!;
     const aurora = root.querySelector<HTMLElement>(".aurora")!;
-    const rowAurora = root.querySelector<HTMLElement>(".aurora.behind-row")!;
+    const rowAurora = root.querySelector<HTMLElement>(".aurora.behind-row");
+    const cards = [...root.querySelectorAll<HTMLElement>(".projects > *")];
     const outerGears = [...root.querySelectorAll<HTMLElement>(".gears > div")].reverse();
     const tiles = [...root.querySelectorAll<HTMLElement>(".tile")].map((element) => ({
         element,
         pic: element.querySelector<HTMLElement>(".pic")!,
         shade: element.querySelector<HTMLElement>(".shade"),
-        caption: element.querySelector<HTMLElement>(".cap")!,
+        caption: element.querySelector<HTMLElement>(".cap"),
+        width: 0,
         lift: 0,
         liftSpeed: 0,
     }));
@@ -236,6 +245,9 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
     let tileWidth = 0;
     let gap = 0;
     let tall = false;
+    let spots = WIDE;
+    let cardTops: number[] = [];
+    let current: number | null = null;
     let scroll = window.scrollY;
     let scrollSpeed = 0;
     const pointer = { x: 0, y: 0 };
@@ -252,28 +264,64 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
     let opened = loading ? 0 : 1;
     let openSpeed = 0;
     let opening = false;
+    let placed = false;
 
-    const row = stepThroughRow(stage, () => ({ start: vh * ROW_AT, step: (vh * ROW_SCROLL) / last, last }));
+    const row = column ? null : stepThroughRow(stage, () => ({ start: vh * ROW_AT, step: (vh * ROW_SCROLL) / last, last }));
+
+    const floatWidth = ({ width }: Spot) => Math.min(width * vw, width * vh * (tall ? 0.64 : 1.75));
+
+    const centre = (index: number) => cards[index].scrollIntoView({ block: "center", behavior: "instant" });
 
     const measure = () => {
         if (!running) return;
+        const turned = vw > 0 && vw !== stage.clientWidth;
         vw = stage.clientWidth;
         vh = stage.clientHeight;
         tall = vw / vh < 0.95;
+        spots = column ? (tall ? SMALL : SHORT) : tall ? TALL : WIDE;
         tileWidth = Math.min(vw * 0.84, 940, (vh - 290) * 1.6);
         gap = clamp(vw * 0.075, 28, 130);
-        for (const { element } of tiles) element.style.width = `${tileWidth}px`;
-        rowStart.style.top = `${vh * ROW_AT}px`;
+        // Tiles that become row cards are drawn at that size and shrunk to float. The others are drawn as they are.
+        tiles.forEach((tile, i) => {
+            tile.width = column ? floatWidth(spots[i]) : tileWidth;
+            tile.element.style.width = `${tile.width}px`;
+        });
+        if (rowStart) rowStart.style.top = `${vh * ROW_AT}px`;
+        // A column gets much longer or shorter when a phone is turned, so keep the same project on screen.
+        if (column && turned && current !== null) centre(current);
+        cardTops = cards.map((element) => element.getBoundingClientRect().top + window.scrollY);
         wheel.measure();
+    };
+
+    /** Tells the glow behind the row whose card colours to take. landing.css softens and mixes them, so they follow the theme. */
+    let between = -1;
+    let here = -1;
+    const colourRow = (pan: number) => {
+        if (!rowAurora) return;
+        // Changing a colour repaints the glow, so only do it when there is a difference to see.
+        const at = Math.round(pan * 100) / 100;
+        const index = Math.min(last - 1, Math.floor(at));
+        if (index !== here) {
+            here = index;
+            [PROJECTS[index], PROJECTS[index + 1]].forEach(({ mount: [top, bottom] }, i) => {
+                const name = i ? "--next" : "--here";
+                rowAurora.style.setProperty(`${name}-top`, top);
+                rowAurora.style.setProperty(`${name}-bottom`, bottom);
+            });
+        }
+        if (at - index === between) return;
+        between = at - index;
+        rowAurora.style.setProperty("--between", between.toFixed(2));
     };
 
     const placeTiles = (time: number, screens: number, dt: number) => {
         const pan = clamp((screens - ROW_AT) / ROW_SCROLL) * last;
+        colourRow(pan);
         const rowY = vh * (0.455 + Math.max(0, ROW_AT - screens));
 
         tiles.forEach((tile, i) => {
-            const { element, pic, shade, caption } = tile;
-            const spot = (tall ? TALL : WIDE)[i] as Spot | undefined;
+            const { element, pic, shade, caption, width } = tile;
+            const spot = spots[i] as Spot | undefined;
             const rowX = vw / 2 + (i - pan) * (tileWidth + gap);
             // Each tile drops a beat after the one before it.
             const progress = clamp((screens - 0.03 - Math.min(i, 5) * 0.035) / 0.86);
@@ -289,17 +337,16 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
             let tilt = 0;
             if (spot) {
                 const phase = time / 1000 + i * 1.9;
-                const floatWidth = Math.min(spot.width * vw, spot.width * vh * (tall ? 0.64 : 1.75));
-                x = mix(spot.x * vw + Math.sin(phase * 0.5) * 8 + Math.sin(phase * 0.23) * 6 - drift.x * 34 * DEPTH[spot.level], rowX, landed);
-                y = mix(spot.y * vh + Math.sin(phase * 0.68) * 13 - drift.y * 26 * DEPTH[spot.level], rowY, landed) - lift * LIFT.rise;
+                x = mix(spot.x * vw + Math.sin(phase * 0.5) * 8 + Math.sin(phase * 0.23) * 6 - drift.x * 40, rowX, landed);
+                y = mix(spot.y * vh + Math.sin(phase * 0.68) * 13 - drift.y * 30, rowY, landed) - lift * LIFT.rise;
                 tilt = afloat * (spot.tilt + Math.sin(phase * 0.42) * 1.5) + Math.sin(Math.PI * progress) * spot.tilt * 0.9;
-                size = mix(floatWidth / tileWidth, 1, landed) * (1 + lift * LIFT.grow);
+                size = mix(floatWidth(spot) / width, 1, landed) * (1 + lift * LIFT.grow);
             }
 
-            element.style.transform = `translate(${x - tileWidth / 2}px, ${y - tileWidth * 0.3125}px) rotate(${tilt}deg) scale(${size})`;
-            // The gears sit at 10 and 20 in landing.css. A raised tile comes out in front of both, just under the header.
-            element.style.zIndex = String(lift > 0.35 ? 29 : ((spot?.level ?? 0) + 1) * 10 + PROJECTS.length - i);
-            element.style.visibility = Math.abs(x - vw / 2) > vw / 2 + tileWidth * size * 0.7 ? "hidden" : "";
+            element.style.transform = `translate(${x - width / 2}px, ${y - width * 0.3125}px) rotate(${tilt}deg) scale(${size})`;
+            // In front of the gears and the glass, which sit at 20 in landing.css. A raised tile comes out over the others, just under the header.
+            element.style.zIndex = String(lift > 0.35 ? 29 : 20 + PROJECTS.length - i);
+            element.style.visibility = Math.abs(x - vw / 2) > vw / 2 + width * size * 0.7 ? "hidden" : "";
             if (spot) {
                 // The label is its own element, so the gears can't blur it, and it stays the same size as the tile grows.
                 const label = labels[i];
@@ -307,15 +354,15 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
                 label.style.visibility = shown ? "" : "hidden";
                 if (shown) {
                     const [edge, side] = spot.label.split(" ");
-                    const across = side === "left" ? `${(-tileWidth * size) / 2 + 4}px` : `calc(${(tileWidth * size) / 2 - 4}px - 100%)`;
-                    const along = tileWidth * size * 0.3125 + 9;
+                    const across = side === "left" ? `${(-width * size) / 2 + 4}px` : `calc(${(width * size) / 2 - 4}px - 100%)`;
+                    const along = width * size * 0.3125 + 9;
                     label.style.opacity = String(shown);
                     label.style.transform = `translate(${x}px, ${y}px) rotate(${tilt}deg) translate(${across}, ${edge === "top" ? `calc(${-along}px - 100%)` : `${along}px`})`;
                 }
             }
             pic.style.setProperty("--r", `${14 / size}px`);
             if (shade) shade.style.opacity = String(afloat * 0.42 + lift * 0.25);
-            caption.style.opacity = String(clamp((progress - 0.86) / 0.14) * clamp(1.5 - Math.abs(i - pan) * 1.7));
+            if (caption) caption.style.opacity = String(clamp((progress - 0.86) / 0.14) * clamp(1.5 - Math.abs(i - pan) * 1.7));
         });
     };
 
@@ -333,28 +380,40 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
         for (const layer of glass.children) (layer as HTMLElement).style.opacity = String(1 - gone);
         glass.style.transform = `rotate(${gear * GEARS[0] + spin}deg) scale(${mix(loaderSize, 1 + clamp(screens) * 0.35, opened)})`;
 
+        // A pinned stage stays put, so the gears are moved to scroll away with the glass.
+        const scrolled = column ? 0 : window.scrollY;
         outerGears.forEach((outer, i) => {
             const ratio = GEARS[i + 1];
             outer.style.setProperty("--shown", String(clamp(opened) * (1 - gone)));
             outer.style.visibility = visibility;
-            // The stage is pinned, so the gears are moved to scroll away with the glass.
-            outer.style.transform = `translateY(${-window.scrollY}px) rotate(${gear * ratio + (spin * ratio) / GEARS[0]}deg) scale(${mix(0.6, 1, opened)})`;
+            outer.style.transform = `translateY(${-scrolled}px) rotate(${gear * ratio + (spin * ratio) / GEARS[0]}deg) scale(${mix(0.6, 1, opened)})`;
         });
 
-        const glow = 1 - clamp((screens - 0.5) / 0.9);
-        aurora.style.opacity = String(glow);
-        aurora.style.visibility = glow ? "" : "hidden";
-        const rowGlow = clamp((screens - 0.55) / 0.6) * (1 - clamp((screens - ROW_AT - ROW_SCROLL - 0.2) / 0.7));
-        rowAurora.style.opacity = String(rowGlow);
-        rowAurora.style.visibility = rowGlow ? "" : "hidden";
+    };
+
+    const show = (glow: HTMLElement, amount: number) => {
+        glow.style.opacity = String(amount);
+        glow.style.visibility = amount ? "" : "hidden";
+    };
+    const fadeAuroras = (screens: number) => {
+        show(aurora, 1 - clamp((screens - 0.5) / 0.9));
+        if (rowAurora) show(rowAurora, clamp((screens - 0.55) / 0.6) * (1 - clamp((screens - ROW_AT - ROW_SCROLL - 0.2) / 0.7)));
+    };
+
+    /** The project in the middle of the screen. */
+    const findCard = (screens: number) => {
+        if (screens < 0.6) return null;
+        if (!column) return screens > ROW_AT + ROW_SCROLL + 0.5 ? null : Math.round(clamp((screens - ROW_AT) / ROW_SCROLL) * last);
+        const below = cardTops.findIndex((top) => top > (screens + 0.5) * vh);
+        return below < 0 ? (screens * vh > cardTops[last] + vh * 0.6 ? null : last) : Math.max(0, below - 1);
     };
 
     const frame = (time: number) => {
         const dt = Math.min(0.05, (time - lastTime) / 1000);
         lastTime = time;
         // A spring with no bounce, so moving to a card eases in as well as out.
-        const goal = row.scroll();
-        const rate = goal > vh * ROW_AT - 2 ? GLIDE : FOLLOW;
+        const goal = row ? row.scroll() : window.scrollY;
+        const rate = row && goal > vh * ROW_AT - 2 ? GLIDE : FOLLOW;
         const behind = scroll - goal;
         const push = scrollSpeed + rate * behind;
         const fade = Math.exp(-rate * dt);
@@ -369,7 +428,12 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
         drift.y += (pointer.y - drift.y) * follow;
 
         const screens = scroll / vh;
-        if (screens < ROW_AT + ROW_SCROLL + 1.1) placeTiles(time, screens, dt);
+        current = findCard(screens);
+        fadeAuroras(screens);
+        // In a column the page scrolls the whole hero, so its tiles only float, and rest once it is out of sight.
+        const along = column ? 0 : screens;
+        const inView = window.scrollY < vh * (column ? 1.1 : ROW_AT + ROW_SCROLL + 1.1);
+        if (inView || !placed) placeTiles(time, along, dt);
         if (opening) {
             openSpeed += ((1 - opened) * SPRING.stiffness - openSpeed * SPRING.damping) * dt;
             opened += openSpeed * dt;
@@ -381,7 +445,8 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
         spin += mix(LOADER_SPIN, IDLE_SPIN, opened) * dt;
         loaderSize += (mix(LOADER_SIZE[0], LOADER_SIZE[1], loaded) - loaderSize) * follow;
         if (opened === 1) wheel.tick(time);
-        fadeHero(screens);
+        if (inView || !placed) fadeHero(along);
+        placed = true;
         request = requestAnimationFrame(frame);
     };
 
@@ -404,7 +469,7 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
     // Tabbing to a project brings it to the middle of the row.
     const onFocus = (event: FocusEvent) => {
         const index = tiles.findIndex(({ element }) => element === event.target);
-        if (index >= 0 && tiles[index].element.matches(":focus-visible")) row.goTo(index);
+        if (index >= 0 && tiles[index].element.matches(":focus-visible")) row?.goTo(index);
     };
 
     const resize = new ResizeObserver(measure);
@@ -415,6 +480,11 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
     root.addEventListener("pointerleave", onPointerLeave);
     stage.addEventListener("focusin", onFocus);
     measure();
+    if (card !== null) {
+        if (row) row.goTo(card);
+        else centre(card);
+        scroll = window.scrollY;
+    }
     request = requestAnimationFrame(frame);
 
     return {
@@ -426,6 +496,7 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
             opening = true;
             openSpeed = SPRING.pull;
         },
+        card: () => current,
         stop: () => {
             running = false;
             cancelAnimationFrame(request);
@@ -435,8 +506,7 @@ export const startLanding = (root: HTMLElement, { still, loading }: { still: boo
             root.removeEventListener("pointerleave", onPointerLeave);
             stage.removeEventListener("focusin", onFocus);
             wheel.destroy();
-            row.destroy();
-            stopHeader();
+            row?.destroy();
         },
     };
 };

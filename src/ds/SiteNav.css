@@ -1,0 +1,134 @@
+.site-nav {
+    --height: 54px;
+    position: fixed;
+    inset: 16px clamp(10px, 2.2vw, 32px) auto;
+    z-index: 30;
+    display: flex;
+    gap: 8px;
+    color: var(--ink);
+    font: 500 17px/1.55 "Albert Sans", system-ui, sans-serif;
+    pointer-events: none;
+    transition: translate 0.4s cubic-bezier(0.3, 0.9, 0.4, 1);
+
+    &.away:not(:has(:focus-visible)) {
+        translate: 0 calc(-100% - 40px);
+    }
+    :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 8px;
+    }
+    div a {
+        padding: 10px 0;
+        transition: color 0.2s;
+    }
+    div a:hover {
+        color: var(--accent-strong);
+    }
+    .logo {
+        display: grid;
+        place-items: center;
+        width: calc(var(--height) * 0.8);
+        height: var(--height);
+        margin-right: clamp(2px, 0.9vw, 14px);
+        pointer-events: auto;
+
+        svg {
+            height: calc(var(--height) * 0.5);
+            width: auto;
+            fill: var(--accent);
+        }
+    }
+    /* The same glass as the pinwheel: nearly clear, with a warm glow inside the edge and a bright rim. */
+    .pill {
+        --fill: var(--glass);
+        --inner: var(--glass-glow);
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 2.2vw, 32px);
+        height: var(--height);
+        padding-inline: clamp(16px, 1.8vw, 26px);
+        border-radius: 99px;
+        background: linear-gradient(165deg, var(--glass-shine), transparent 46%, color-mix(in srgb, var(--glass-shine) 47%, transparent)) var(--fill);
+        -webkit-backdrop-filter: blur(14px) saturate(1.6);
+        backdrop-filter: blur(14px) saturate(1.6);
+        box-shadow:
+            inset 0 0 0 1.5px var(--glass-rim),
+            inset 0 0 14px var(--inner),
+            0 0 0 1px var(--glass-edge),
+            0 8px 24px -12px var(--glass-shadow);
+        pointer-events: auto;
+    }
+    .switch {
+        display: grid;
+        place-items: center;
+        width: calc(var(--height) * 0.8);
+        height: var(--height);
+        margin-left: auto;
+        border-radius: 99px;
+        font-size: 21px;
+        cursor: pointer;
+        pointer-events: auto;
+        transition: color 0.2s;
+
+        &:hover {
+            color: var(--accent-strong);
+        }
+    }
+    .resume {
+        --fill: color-mix(in srgb, var(--accent) 82%, transparent);
+        --inner: rgb(255 214 180 / 0.75);
+        color: var(--on-accent);
+        font-weight: 600;
+        transition: background-color 0.2s;
+
+        &:hover {
+            --fill: var(--accent-fill);
+        }
+    }
+
+    /* Live blur is too heavy for phones. */
+    @media (hover: none) {
+        .pill {
+            --fill: var(--glass-solid);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+        .resume {
+            --fill: var(--accent-fill);
+        }
+    }
+    @media (max-width: 700px) {
+        --height: 46px;
+        gap: 6px;
+        font-size: 15px;
+
+        .logo {
+            margin-right: 0;
+        }
+        .pill {
+            gap: 13px;
+            padding-inline: 14px;
+        }
+        .switch {
+            font-size: 19px;
+        }
+    }
+    @media (max-width: 370px) {
+        --height: 42px;
+        gap: 2px;
+        font-size: 14px;
+
+        .pill {
+            gap: 10px;
+            padding-inline: 11px;
+        }
+        .logo,
+        .switch {
+            width: 32px;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

@@ -1,8 +1,7 @@
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { HashLink } from "react-router-hash-link";
 import { FIRST_IMAGES, FLOATING, JOB_TITLES, LATER_IMAGES, PROJECTS, Project } from "./content";
-import { LOGO } from "./shapes";
+import { SiteFooter, SiteNav } from "../ds";
 import { Landing, startLanding } from "./landing";
 import { preload, preloadWhenIdle } from "../utils/preload";
 import GlassPinwheel from "./components/GlassPinwheel";
@@ -16,35 +15,24 @@ let hasLoaded = false;
 /** CSS custom properties, which React's style type doesn't know about. */
 const vars = (values: Record<`--${string}`, string>) => values as CSSProperties;
 
-const useReducedMotion = () => {
-    const query = "(prefers-reduced-motion: reduce)";
-    const [reduced, setReduced] = useState(() => window.matchMedia(query).matches);
+const useMedia = (query: string) => {
+    const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
     useEffect(() => {
         const media = window.matchMedia(query);
-        const update = () => setReduced(media.matches);
+        const update = () => setMatches(media.matches);
         media.addEventListener("change", update);
         return () => media.removeEventListener("change", update);
-    }, []);
-    return reduced;
+    }, [query]);
+    return matches;
 };
 
-const Nav = () => (
-    <nav className="bar in" style={vars({ "--d": "1.8s" })} aria-label="Main">
-        <Link className="logo" to="/" aria-label="Back to top">
-            <svg viewBox="0 0 29 40" aria-hidden="true">
-                <path fillRule="evenodd" d={LOGO} />
-            </svg>
-        </Link>
-        <div className="pill">
-            <HashLink smooth to="/#work">Work</HashLink>
-            <HashLink smooth to="/#aboutme">About</HashLink>
-            <HashLink smooth to="/#contact">Contact</HashLink>
-        </div>
-        <a className="pill resume" href="/AdilCV2.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-    </nav>
-);
+/** Phones, either way up. The row needs more room than this, so the work becomes a column. */
+const SMALL_SCREEN = "(max-width: 767px), (max-height: 500px)";
+/** How many projects float in the hero there. */
+const FLOATING_SMALL = 3;
 
-const mountColours = ([top, bottom]: Project["mount"]) => vars({ "--mount": `linear-gradient(${top}, ${bottom})`, "--glow": bottom });
+const mountColours = ([top, bottom]: Project["mount"]) => 
+    vars({ "--mount": `linear-gradient(${top}, ${bottom})`, "--mount-top": top, "--mount-bottom": bottom });
 
 /** A project's screen on its coloured card. */
 const Card = ({ project: { image }, alt }: { project: Project; alt: string }) => (
@@ -53,8 +41,8 @@ const Card = ({ project: { image }, alt }: { project: Project; alt: string }) =>
     </div>
 );
 
-/** A project screen that floats in the hero, then drops into the row below. */
-const Tile = ({ project, index }: { project: Project; index: number }) => {
+/** A project screen that floats in the hero, then drops into the row below. Above a column it only floats, and the column has the caption. */
+const Tile = ({ project, index, inRow }: { project: Project; index: number; inRow: boolean }) => {
     const { title, org, year, description, link, mount } = project;
     const style = mountColours(mount);
     const floats = index < FLOATING;
@@ -64,23 +52,27 @@ const Tile = ({ project, index }: { project: Project; index: number }) => {
                 {floats && <div className="shade" />}
                 <Card project={project} alt={`${title} for ${org}`} />
             </div>
-            <span className="cap">
-                <b>
-                    {title}
-                    <small>{org}, {year}</small>
-                </b>
-                <span>{description}</span>
-            </span>
+            {inRow && (
+                <span className="cap">
+                    <b>
+                        {title}
+                        <small>{org}, {year}</small>
+                    </b>
+                    <span>{description}</span>
+                </span>
+            )}
         </>
     );
+    // The column lists the same projects, so these are left out of the tab order and for screen readers.
+    const repeated = inRow ? {} : { tabIndex: -1, "aria-hidden": true };
     return link ? (
-        <Link className="tile" to={link} style={style} draggable={false}>{content}</Link>
+        <Link className="tile" to={link} style={style} draggable={false} {...repeated}>{content}</Link>
     ) : (
-        <div className="tile" style={style}>{content}</div>
+        <div className="tile" style={style} {...repeated}>{content}</div>
     );
 };
 
-/** The plain version of the row, for people who ask their device for less motion. */
+/** The work as an ordinary list: a column on phones, and a grid for people who ask their device for less motion. */
 const ProjectGrid = () => (
     <section className="work" id="work">
         <h2>Selected work</h2>
@@ -104,16 +96,20 @@ const ProjectGrid = () => (
 
 function Home() {
     const root = useRef<HTMLDivElement>(null);
-    const reducedMotion = useReducedMotion();
+    const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
+    const small = useMedia(SMALL_SCREEN);
+    const inRow = !reducedMotion && !small;
+    const floating = small ? FLOATING_SMALL : FLOATING;
 
     const landing = useRef<Landing | null>(null);
     const [returning] = useState(hasLoaded);
     const [ready, setReady] = useState(hasLoaded);
 
     useEffect(() => {
-        landing.current = startLanding(root.current!, { still: reducedMotion, loading: !hasLoaded });
+        const card = landing.current?.card() ?? null;
+        landing.current = startLanding(root.current!, { still: reducedMotion, loading: !hasLoaded, column: small, card });
         return () => landing.current?.stop();
-    }, [reducedMotion]);
+    }, [reducedMotion, small]);
 
     // The glass is the loader: it spins small until everything is here, then opens into the hero.
     useEffect(() => {
@@ -138,23 +134,23 @@ function Home() {
     }, []);
 
     return (
-        <div className={`landing${ready ? " ready" : ""}${returning ? " returning" : ""}`} ref={root} aria-busy={!ready}>
+        <div className={`landing${ready ? " ready" : ""}${returning ? " returning" : ""}${small ? " small" : ""}`} ref={root} aria-busy={!ready}>
             {!ready && <span className="sr-only" role="status">Loading</span>}
-            <Nav />
+            <SiteNav className="in" style={vars({ "--d": "1.8s" })} />
             <div className="aurora in" aria-hidden="true"><i /><i /><i /></div>
-            {!reducedMotion && <div className="aurora behind-row" aria-hidden="true"><i /><i /><i /></div>}
+            {inRow && <div className="aurora behind-row" aria-hidden="true"><i /><i /><i /></div>}
 
-            <section className={reducedMotion ? "track plain" : "track"}>
+            <section className={inRow ? "track" : "track plain"}>
                 {reducedMotion && <OuterGears />}
                 {!reducedMotion && (
                     <>
-                        <i className="row-start" id="work" />
+                        {inRow && <i className="row-start" id="work" />}
                         <div className="stage">
                             <OuterGears />
-                            {PROJECTS.map((project, index) => (
-                                <Tile key={project.title} project={project} index={index} />
+                            {(inRow ? PROJECTS : PROJECTS.slice(0, floating)).map((project, index) => (
+                                <Tile key={project.title} project={project} index={index} inRow={inRow} />
                             ))}
-                            {PROJECTS.slice(0, FLOATING).map(({ title, org }, index) => (
+                            {PROJECTS.slice(0, floating).map(({ title, org }, index) => (
                                 <div key={title} className="label" aria-hidden="true">
                                     <span className="in" style={vars({ "--d": `${1.3 + index * 0.16}s` })}><b>{title}</b> <span>{org}</span></span>
                                 </div>
@@ -176,15 +172,17 @@ function Home() {
                                 ))}
                             </span>
                         </button>
-                        <p className="blurb in" style={vars({ "--d": "1.1s" })}>
-                            Design engineer. I design and ship user-facing products <span className="whitespace-nowrap">end-to-end</span>, from research to React.
-                        </p>
+                        <div className="blurb in" style={vars({ "--d": "1.1s" })}>
+                            <p className="lead">I design it, build it, then move it <span className="nudge">two pixels to the left.</span></p>
+                            <p className="now">Currently designing legal AI at <Link to="/jurisphere-assistant">Jurisphere</Link></p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {reducedMotion && <ProjectGrid />}
+            {!inRow && <ProjectGrid />}
             <About />
+            <SiteFooter />
         </div>
     );
 }

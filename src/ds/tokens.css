@@ -1,0 +1,163 @@
+/*
+ * The site's design tokens. Each is named for its job and has a light and a dark value, so components
+ * never mention a colour or a theme. Use them as Tailwind classes (bg-page, text-ink, border-line) or
+ * as variables (var(--page)) in stylesheets and SVG.
+ */
+:root {
+    color-scheme: light;
+
+    /* Surfaces */
+    --page: #fcf9f8; /* the page itself */
+    --tint: #fbefe7; /* warm bands and the mats that screens sit on */
+    --surface: #ffffff; /* cards */
+    --sky: #e8f1ff; /* the cool mat, for blue products */
+    --sheet: #ffffff; /* behind screenshots: stays white in both themes, as most have see-through areas */
+
+    /* Text */
+    --ink: #4d4541; /* headings and links */
+    --body: #736a65; /* paragraphs */
+    --faint: #8d8581; /* large, quiet details only: too light for small text */
+
+    /* Lines */
+    --line: #e2e1e0;
+    --line-strong: rgb(77 69 65 / 0.3);
+
+    /* Brand */
+    --accent: #f08542;
+    --accent-strong: #913c08; /* accent text on hover, and small accent text */
+    --accent-soft: #f0c4a8;
+    --accent-fill: #f4a26e; /* the main button */
+    --on-accent: #3b1703;
+
+    /* Tags */
+    --tag-orange: #f08542;
+    --tag-brown: #913c08;
+    --tag-red: #fb2c36;
+    --tag-green: #00a63e;
+    --tag-blue: #4f78ff;
+    --tag-purple: #a55bff;
+
+    /* Glass: the header pills and the pinwheel */
+    --glass: rgb(252 249 248 / 0.34);
+    --glass-solid: rgb(252 249 248 / 0.9); /* where blur is too heavy */
+    --glass-shine: rgb(255 255 255 / 0.6); /* light across the surface */
+    --glass-rim: rgb(255 255 255 / 0.8);
+    --glass-glow: rgb(243 180 143 / 0.42); /* warmth inside the edge */
+    --glass-edge: rgb(237 167 124 / 0.32);
+    --glass-shadow: rgb(145 60 8 / 0.28);
+
+    /* The pinwheel, its two outer gears, and the ember that fills it while it is a loader */
+    --frost: rgb(252 249 248 / 0.36);
+    --frost-solid: rgb(252 249 248 / 0.8); /* where blur is too heavy */
+    --glass-lip: #ffffff; /* light caught just inside the outline */
+    --glass-warm: #f3b48f; /* the glow inside the outline, at its strongest */
+    --glass-warm-soft: #f0c4a8;
+    --glass-warm-faint: #f6dccb;
+    --glass-line: rgb(240 133 66 / 0.6);
+    --glass-line-faint: rgb(240 196 168 / 0.12);
+    --ember: #f08542;
+    --ember-light: #f6b58c;
+    --gear-near: rgb(251 240 233 / 0.3);
+    --gear-near-line: rgb(237 167 124 / 0.3);
+    --gear-far: rgb(252 244 239 / 0.3);
+    --gear-far-line: rgb(237 167 124 / 0.17);
+
+    /* Aurora: the hero's is always warm. The project row's takes the hue of each card, at this lightness and chroma. */
+    --aurora-orange: rgb(240 133 66 / 0.15);
+    --aurora-amber: rgb(240 170 110 / 0.18);
+    --aurora-rose: rgb(242 164 145 / 0.15);
+    --aurora-red: rgb(226 96 60 / 0.09);
+    --wash-light: 0.74;
+    --wash-chroma: 0.09, c, 0.15; /* least, the card's own, most */
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page: #171210;
+    --tint: #211915;
+    --surface: #1e1714;
+    --sky: #1a212e;
+
+    --ink: #f3e8e0;
+    --body: #b9aaa0;
+    --faint: #8f8078;
+
+    --line: #372b25;
+    --line-strong: rgb(243 232 224 / 0.24);
+
+    --accent: #f2935a;
+    --accent-strong: #ffbd94;
+    --accent-soft: #6e452c;
+    --accent-fill: #f0935a;
+    --on-accent: #2a1104;
+
+    --tag-orange: #f5a273;
+    --tag-brown: #dba381;
+    --tag-red: #ff8a85;
+    --tag-green: #63cf8b;
+    --tag-blue: #93adff;
+    --tag-purple: #c69bff;
+
+    --glass: rgb(38 28 23 / 0.42);
+    --glass-solid: rgb(33 25 21 / 0.94);
+    --glass-shine: rgb(255 226 206 / 0.1);
+    --glass-rim: rgb(255 214 188 / 0.16);
+    --glass-glow: rgb(240 133 66 / 0.2);
+    --glass-edge: rgb(0 0 0 / 0.35);
+    --glass-shadow: rgb(0 0 0 / 0.6);
+
+    --frost: rgb(28 20 16 / 0.62);
+    --frost-solid: rgb(28 20 16 / 0.86);
+    --glass-lip: rgb(255 176 128 / 0.2);
+    --glass-warm: rgb(255 144 80 / 0.66);
+    --glass-warm-soft: rgb(255 160 104 / 0.38);
+    --glass-warm-faint: rgb(255 160 104 / 0.2);
+    --glass-line: rgb(255 176 128 / 0.8);
+    --glass-line-faint: rgb(255 190 150 / 0.3);
+    --ember: #e87b3a;
+    --ember-light: #f4a673;
+    --gear-near: rgb(38 27 21 / 0.36);
+    --gear-near-line: rgb(255 176 128 / 0.2);
+    --gear-far: rgb(30 22 18 / 0.36);
+    --gear-far-line: rgb(255 176 128 / 0.12);
+
+    --aurora-orange: rgb(240 133 66 / 0.16);
+    --aurora-amber: rgb(224 140 80 / 0.16);
+    --aurora-rose: rgb(214 110 84 / 0.14);
+    --aurora-red: rgb(200 76 40 / 0.12);
+    --wash-light: 0.64;
+    --wash-chroma: 0.1, c, 0.15;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+    --color-page: var(--page);
+    --color-tint: var(--tint);
+    --color-surface: var(--surface);
+    --color-sky: var(--sky);
+    --color-sheet: var(--sheet);
+    --color-ink: var(--ink);
+    --color-body: var(--body);
+    --color-faint: var(--faint);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-accent: var(--accent);
+    --color-accent-strong: var(--accent-strong);
+    --color-accent-soft: var(--accent-soft);
+}
+
+html {
+    background: var(--page);
+}
+
+/* Switching theme swaps every colour at once: a circle opens from the button, and nothing fades on its own. */
+.theme-switching * {
+    transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}

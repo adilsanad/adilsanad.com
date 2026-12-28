@@ -1,5 +1,6 @@
 import { CSSProperties, useState } from "react";
-import CaseStudy from "./CaseStudy";
+import { Column, Cover, DesignBrief, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens } from "../../ds";
+import "./caseStudy.css";
 
 /** The same components in both themes, with a divider to drag between them. */
 const ThemeBoard = () => {
@@ -40,7 +41,7 @@ const APPS = [
 
 /** Three semantic colours, and the three apps that share them. */
 const Tokens = () => (
-    <div className="flex flex-col gap-4 max-md:mx-6 p-6 md:p-12 rounded-[16px] bg-primary-200 text-base">
+    <div className="flex flex-col gap-4 max-md:mx-6 p-6 md:p-12 rounded-[16px] bg-tint text-base">
         <div className="grid md:grid-cols-3 gap-4">
             {TOKENS.map(({ name, use, style }) => (
                 <div key={name} className="flex flex-col justify-between gap-8 md:min-h-44 p-6 rounded-[12px]" style={style}>
@@ -51,8 +52,8 @@ const Tokens = () => (
         </div>
         <div className="grid md:grid-cols-3 gap-4">
             {APPS.map(({ name, use }) => (
-                <div key={name} className="p-6 rounded-[12px] border border-primary-300 bg-primary-100">
-                    <b className="block font-medium text-lg text-neutral-900">{name}</b>
+                <div key={name} className="p-6 rounded-[12px] border border-accent-soft bg-page">
+                    <b className="block font-medium text-lg text-ink">{name}</b>
                     {use}
                 </div>
             ))}
@@ -68,56 +69,55 @@ const MENUS = [
 ];
 
 const Menus = () => (
-    <div className="grid md:grid-cols-3 max-md:mx-6 p-4 md:p-6 rounded-[16px] bg-[#f1f5fe] border-2 border-neutral-100">
-        {MENUS.map((menu) => (
-            <img key={menu.src} {...menu} loading="lazy" className="w-full aspect-square object-cover" />
-        ))}
+    <div className="max-md:mx-6 p-4 md:p-8 rounded-[16px] bg-sky">
+        {/* The drawings have this pale blue behind them. */}
+        <div className="grid md:grid-cols-3 rounded-[10px] overflow-hidden border-2 border-line bg-[#f1f5fe]">
+            {MENUS.map((menu) => (
+                <img key={menu.src} {...menu} loading="lazy" className="w-full aspect-square object-cover" />
+            ))}
+        </div>
     </div>
 );
 
-const DesignSystem = ({ isMobile }: { isMobile: boolean }) => (
-    <CaseStudy
-        isMobile={isMobile}
-        header={{
-            title: "Jolly DS",
-            subtitle: "2026 · Shipped",
-            badges: [
+const DesignSystem = () => (
+    <ProjectPage>
+        <ProjectHeader
+            org="Jurisphere"
+            title="Jolly DS"
+            subtitle="2026 · Shipped"
+            badges={[
                 { label: "Design System", color: "orange" },
                 { label: "React", color: "red" },
                 { label: "Shipped", color: "green" },
-            ],
-            description:
-                "Jolly DS is Jurisphere’s design system, shared across its web app, Word add-in and translation app. I started it in April 2026 and was the main contributor, designing the components and building them in React alongside the engineering team.",
-            details: [
+            ]}
+            description="Jolly DS is Jurisphere’s design system, shared across its web app, Word add-in and translation app. I started it in April 2026 and was the main contributor, designing the components and building them in React alongside the engineering team."
+            details={[
                 { label: "Role", value: "Design engineer" },
                 { label: "Tools", value: <p>React, TypeScript, Tailwind CSS, <br className="max-md:hidden" /> Radix UI, Storybook</p> },
                 { label: "When", value: "April to December 2026" },
-            ],
-        }}
-        cover={<ThemeBoard />}
-        context={
+            ]}
+        />
+        <Cover><ThemeBoard /></Cover>
+        <Column>
             <p>The product relied on a mix of a third-party component library and one-off styles, which led to inconsistencies across screens and gaps between design and code. Feature work couldn’t be paused for a rebuild, so the system was rolled out incrementally, starting with Parallel Review.</p>
-        }
-        problem="How can we establish a shared visual language across three products without slowing down development?"
-        brief={[
-            { title: "Tokens", description: "Semantic tokens for colour, typography, spacing, elevation and motion, with support for light and dark themes." },
-            { title: "Components", description: "Around 50 components, from forms and menus to navigation and data display, each documented in Storybook." },
-            { title: "Migration", description: "The product moved to the new visual language in July, with legacy tokens supported until every screen was migrated. Automated checks now prevent them from being reintroduced." },
-        ]}
-        screens={[
-            {
-                title: "Semantic Tokens",
-                description: "Tokens are named by purpose rather than value, which allows the same components to adapt across themes and products.",
-                media: <Tokens />,
-            },
-            {
-                title: "Menus & Popovers",
-                description: "Several overlapping menu patterns were consolidated into a small set with clear usage guidelines: dropdowns for simple lists, and popovers for richer content such as search. Accessibility was a priority, with keyboard and screen reader support built in through Radix UI.",
-                media: <Menus />,
-            },
-        ]}
-        next={{ title: "Parallel Review", link: "/jurisphere-parallel-review" }}
-    />
+            <ProblemCard>How can we establish a shared visual language across three products without slowing down development?</ProblemCard>
+        </Column>
+        <DesignBrief
+            items={[
+                { title: "Tokens", description: "Semantic tokens for colour, typography, spacing, elevation and motion, with support for light and dark themes." },
+                { title: "Components", description: "Around 50 components, from forms and menus to navigation and data display, each documented in Storybook." },
+                { title: "Migration", description: "The product moved to the new visual language in July, with legacy tokens supported until every screen was migrated. Automated checks now prevent them from being reintroduced." },
+            ]}
+        />
+        <Screens>
+            <Screen title="Semantic Tokens" description="Tokens are named by purpose rather than value, which allows the same components to adapt across themes and products.">
+                <Tokens />
+            </Screen>
+            <Screen title="Menus &amp; Popovers" description="Several overlapping menu patterns were consolidated into a small set with clear usage guidelines: dropdowns for simple lists, and popovers for richer content such as search. Accessibility was a priority, with keyboard and screen reader support built in through Radix UI.">
+                <Menus />
+            </Screen>
+        </Screens>
+    </ProjectPage>
 );
 
 export default DesignSystem;

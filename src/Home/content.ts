@@ -42,7 +42,7 @@ export const PROJECTS: Project[] = [
     {
         title: "Client Dashboard",
         org: "CreatoRain",
-        year: "2024-25",
+        year: "2025-26",
         description: "A campaign management platform enabling restaurant brands to discover, manage, and collaborate with food & lifestyle influencers.",
         image: "/landing/client.svg",
         link: "/creatorain-dashboard",
@@ -51,7 +51,7 @@ export const PROJECTS: Project[] = [
     {
         title: "Marketing Website",
         org: "CreatoRain",
-        year: "2024-25",
+        year: "2025-26",
         description: "A conversion-focused marketing site communicating a complex influencer marketing product to busy restaurant operators.",
         image: "/landing/landing.svg",
         link: "/creatorain-website",
@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
     {
         title: "Creator App",
         org: "CreatoRain",
-        year: "2024-25",
+        year: "2025-26",
         description: "A mobile-first app for food & lifestyle creators to discover campaigns, submit content, and manage brand collaborations. Case study coming soon.",
         image: "/landing/creator.svg",
         mount: ["#172d4f", "#3567b5"],
