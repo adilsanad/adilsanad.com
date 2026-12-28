@@ -17,7 +17,7 @@ export const useScrollAnimation = (options: UseScrollAnimationOptions = {}) => {
     rootMargin = '0px 0px -100px 0px',
     triggerOnce = true,
     delay = 150,
-    duration = 1000
+    duration = 600
 
   } = options;
 
@@ -50,11 +50,13 @@ export const useScrollAnimation = (options: UseScrollAnimationOptions = {}) => {
     };
   }, [threshold, rootMargin, triggerOnce]);
 
-  const animationClasses = `transform transition-all delay-${delay} duration-${duration} ease-out ${
+  const animationClasses = `transition-[opacity,translate] ease-out motion-reduce:transition-none ${
     isVisible
       ? 'opacity-100 translate-y-0'
       : 'opacity-0 translate-y-24'
   }`;
+  // Tailwind only makes classes it can read in the source, so `delay-${delay}` never existed. These have to be real styles.
+  const animationStyle = { transitionDelay: `${delay}ms`, transitionDuration: `${duration}ms` };
 
-  return { elementRef, isVisible, animationClasses };
+  return { elementRef, isVisible, animationClasses, animationStyle };
 };

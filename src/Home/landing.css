@@ -66,37 +66,46 @@
         }
     }
 
-    /* The same bands, brighter, showing through a soft oval behind the project row. landing.ts sets the card colours of the
-       project in the middle and the one after it, and --between, which is how far the row has moved from one to the other. */
+    /* The same bands, brighter, showing through a soft oval behind the project row. There are two copies: landing.ts gives each one
+       the colours of a card, and fades the bands from one to the other as the row moves. */
     .aurora.behind-row {
-        --wash-a: var(--accent);
-        --wash-b: var(--accent);
         opacity: 0;
 
-        /* Cards run from near-black navy to pale pink. Keeping only their hue makes every one an equally soft tint.
-           They are evened out before mixing, as the hue halfway between two raw colours can be anything. */
-        @supports (color: oklch(from red 0.5 clamp(0.1, c, 0.2) h)) {
-            --here-a: oklch(from var(--here-top) var(--wash-light) clamp(var(--wash-chroma)) h);
-            --here-b: oklch(from var(--here-bottom) var(--wash-light) clamp(var(--wash-chroma)) h);
-            --next-a: oklch(from var(--next-top) var(--wash-light) clamp(var(--wash-chroma)) h);
-            --next-b: oklch(from var(--next-bottom) var(--wash-light) clamp(var(--wash-chroma)) h);
-            /* One changes ahead of the other, so there is always a clear colour while the other passes through grey. */
-            --wash-a: color-mix(in oklab, var(--next-a) clamp(0%, var(--between) * 170%, 100%), var(--here-a));
-            --wash-b: color-mix(in oklab, var(--next-b) clamp(0%, var(--between) * 170% - 70%, 100%), var(--here-b));
+        .wash {
+            --wash-a: var(--accent);
+            --wash-b: var(--accent);
+            position: absolute;
+            inset: 0;
+
+            /* Cards run from near-black navy to pale pink. Keeping only their hue makes every one an equally soft tint. */
+            @supports (color: oklch(from red 0.5 clamp(0.1, c, 0.2) h)) {
+                --wash-a: oklch(from var(--top) var(--wash-light) clamp(var(--wash-chroma)) h);
+                --wash-b: oklch(from var(--bottom) var(--wash-light) clamp(var(--wash-chroma)) h);
+            }
         }
 
         i {
             inset: -40% -30%;
             opacity: 1;
         }
-        i:nth-child(1) {
-            background: linear-gradient(108deg, transparent 30%, color-mix(in srgb, var(--wash-b) 40%, transparent) 43%, color-mix(in srgb, var(--wash-a) 30%, transparent) 51%, transparent 64%);
+        /* Each band runs from one of the card's colours to the other. They are drawn apart, so that they can change apart. */
+        .a i:nth-child(1) {
+            background: linear-gradient(108deg, transparent 43%, color-mix(in srgb, var(--wash-a) 30%, transparent) 51%, transparent 64%);
         }
-        i:nth-child(2) {
-            background: linear-gradient(246deg, transparent 28%, color-mix(in srgb, var(--wash-a) 42%, transparent) 42%, color-mix(in srgb, var(--wash-b) 20%, transparent) 52%, transparent 67%);
+        .a i:nth-child(2) {
+            background: linear-gradient(246deg, transparent 28%, color-mix(in srgb, var(--wash-a) 42%, transparent) 42%, transparent 52%);
         }
-        i:nth-child(3) {
-            background: linear-gradient(168deg, transparent 32%, color-mix(in srgb, var(--wash-a) 40%, transparent) 46%, color-mix(in srgb, var(--wash-b) 24%, transparent) 56%, transparent 72%);
+        .a i:nth-child(3) {
+            background: linear-gradient(168deg, transparent 32%, color-mix(in srgb, var(--wash-a) 40%, transparent) 46%, transparent 56%);
+        }
+        .b i:nth-child(1) {
+            background: linear-gradient(108deg, transparent 30%, color-mix(in srgb, var(--wash-b) 40%, transparent) 43%, transparent 51%);
+        }
+        .b i:nth-child(2) {
+            background: linear-gradient(246deg, transparent 42%, color-mix(in srgb, var(--wash-b) 20%, transparent) 52%, transparent 67%);
+        }
+        .b i:nth-child(3) {
+            background: linear-gradient(168deg, transparent 46%, color-mix(in srgb, var(--wash-b) 24%, transparent) 56%, transparent 72%);
         }
         &::after {
             background: radial-gradient(ellipse 62% 56% at 50% 46%, transparent 30%, color-mix(in srgb, var(--page) 50%, transparent) 66%, var(--page));
@@ -393,6 +402,10 @@
     /* The corners change on every frame of a tile's way down. On its own layer, the screen isn't drawn again each time. */
     .tile img {
         will-change: transform;
+    }
+    /* Draws the tile upright and tilts it afterwards. The browser can only round the corners of something upright without a mask. */
+    .tile .frame {
+        will-change: filter;
     }
     .cap {
         position: absolute;

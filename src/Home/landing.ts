@@ -293,25 +293,26 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
         wheel.measure();
     };
 
-    /** Tells the glow behind the row whose card colours to take. landing.css softens and mixes them, so they follow the theme. */
-    let between = -1;
-    let here = -1;
+    /** Two copies of the glow behind the row, one in the colours of each neighbouring card, which fade into each other. A colour only
+        changes while its copy is out of sight, as painting something this large on every frame of a move is slow. */
+    const washes = rowAurora ? ([...rowAurora.children] as HTMLElement[]).map((element) => ({ element, colours: [...element.children] as HTMLElement[], card: -1 })) : [];
     const colourRow = (pan: number) => {
-        if (!rowAurora) return;
-        // Changing a colour repaints the glow, so only do it when there is a difference to see.
-        const at = Math.round(pan * 100) / 100;
-        const index = Math.min(last - 1, Math.floor(at));
-        if (index !== here) {
-            here = index;
-            [PROJECTS[index], PROJECTS[index + 1]].forEach(({ mount: [top, bottom] }, i) => {
-                const name = i ? "--next" : "--here";
-                rowAurora.style.setProperty(`${name}-top`, top);
-                rowAurora.style.setProperty(`${name}-bottom`, bottom);
+        const first = Math.min(last - 1, Math.floor(pan));
+        washes.forEach((wash, i) => {
+            const card = first % 2 === i ? first : first + 1;
+            if (card !== wash.card) {
+                wash.card = card;
+                const [top, bottom] = PROJECTS[card].mount;
+                wash.element.style.setProperty("--top", top);
+                wash.element.style.setProperty("--bottom", bottom);
+            }
+            // One colour changes ahead of the other, so there is always a clear one while the other passes through grey.
+            wash.colours.forEach((bands, order) => {
+                const next = clamp((pan - first) * 1.7 - order * 0.7);
+                const shown = (card === first ? 1 - next : next).toFixed(3);
+                for (const band of bands.children) (band as HTMLElement).style.opacity = shown;
             });
-        }
-        if (at - index === between) return;
-        between = at - index;
-        rowAurora.style.setProperty("--between", between.toFixed(2));
+        });
     };
 
     const placeTiles = (time: number, screens: number, dt: number) => {
@@ -397,7 +398,8 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     };
     const fadeAuroras = (screens: number) => {
         show(aurora, 1 - clamp((screens - 0.5) / 0.9));
-        if (rowAurora) show(rowAurora, clamp((screens - 0.55) / 0.6) * (1 - clamp((screens - ROW_AT - ROW_SCROLL - 0.2) / 0.7)));
+        // Too faint to see in the hero, but not hidden: drawing something this large the moment it appears would drop a frame.
+        if (rowAurora) show(rowAurora, Math.max(0.002, clamp((screens - 0.55) / 0.6)) * (1 - clamp((screens - ROW_AT - ROW_SCROLL - 0.2) / 0.7)));
     };
 
     /** The project in the middle of the screen. */

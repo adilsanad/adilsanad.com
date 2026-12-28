@@ -10,9 +10,9 @@ interface RevealProps {
 
 /** Rises and fades in the first time it is scrolled to. */
 const Reveal = ({ children, className = "", id, delay }: RevealProps) => {
-    const { elementRef, animationClasses } = useScrollAnimation({ delay, threshold: 0.1 });
+    const { elementRef, animationClasses, animationStyle } = useScrollAnimation({ delay, threshold: 0 });
     return (
-        <div id={id} ref={elementRef} className={`${animationClasses} ${className}`}>
+        <div id={id} ref={elementRef} className={`${animationClasses} ${className}`} style={animationStyle}>
             {children}
         </div>
     );
