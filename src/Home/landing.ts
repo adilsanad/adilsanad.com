@@ -54,7 +54,7 @@ const LIFT = { stiffness: 260, damping: 21, rise: 12, grow: 0.09 };
 // each tile stays behind the ones before it, so the third passes behind.
 const WIDE: Spot[] = [
     { x: 0.135, y: 0.33, width: 0.245, tilt: -7, label: "bottom left" },
-    { x: 0.775, y: 0.885, width: 0.185, tilt: -5, label: "top right" },
+    { x: 0.765, y: 0.965, width: 0.185, tilt: -5, label: "top right" },
     { x: 0.178, y: 0.8, width: 0.19, tilt: 4, label: "bottom left" },
     { x: 0.79, y: 0.21, width: 0.175, tilt: 6, label: "bottom right" },
     { x: 0.88, y: 0.575, width: 0.235, tilt: -4, label: "top right" },

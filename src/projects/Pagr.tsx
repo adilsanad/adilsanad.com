@@ -108,7 +108,7 @@ const BRIEF = [
     },
     {
         title: "Design",
-        description: "Through the invaluable advice provided by our mentors, we designed comprehensive wireframes for the app, which we turned into Hi-Fi screen through multiple rounds of iteration based on mentor feedback.",
+        description: "Through the invaluable advice provided by our mentors, we designed comprehensive wireframes for the app, which we turned into Hi-Fi screens through multiple rounds of iteration based on mentor feedback.",
         hashLink: "#wireframing",
     },
     {
@@ -194,7 +194,7 @@ const Pagr = () => {
             </Band>
             <Column>
                 <Prose>
-                    <p>People are often unaware of services and businesses available in their localities, and small businesses have a difficult time making their presence known. Most SME’s rely on word of mouth and advertising to market themselves, which can be a slow and expensive process.</p>
+                    <p>People are often unaware of services and businesses available in their localities, and small businesses have a difficult time making their presence known. Most SMEs rely on word of mouth and advertising to market themselves, which can be a slow and expensive process.</p>
                     <p>Our design aims to create a modern user-centric interface that allows users to effortlessly find any service/business, and has business features aimed at increasing reach.</p>
                 </Prose>
                 <ProblemCard>How can we streamline the discovery process between users and new businesses?</ProblemCard>
@@ -211,7 +211,7 @@ const Pagr = () => {
                 <img src={wireframes} alt="Wireframes of the app's main screens" className="w-full" />
             </Band>
             <Chapter title="Styling">
-                <p>The style guidelines were set to reflect a sleek, high-performance, bold and innovative visual identity, appealing to both casual and competitive riders. A user-friendly experience was priority so finally I ended up with a sufficiently high contrast, yet neutral palette.</p>
+                <p>The style guidelines were set to reflect a sleek, high-performance, bold and innovative visual identity, appealing to both everyday users and local businesses. A user-friendly experience was the priority, so I ended up with a sufficiently high contrast, yet neutral palette.</p>
                 <img src={branding} alt="The Pagr icon on a phone's home screen" className="px-2 md:px-8 py-8" />
             </Chapter>
             <Palette swatches={SWATCHES} />
@@ -220,7 +220,7 @@ const Pagr = () => {
                 <Screen across title="Home Page, Search & Business Pages" description="Pagr’s user-centric app streamlines business searches, allowing you to find new and popular establishments with purpose-built features and design choices, delivering a seamless and efficient experience.">
                     <PhoneMarquee screens={HOME_SCREENS} />
                 </Screen>
-                <Screen across title="Map View" description="Map view is an intuitive and efficient method of looking up POI’s in your locality. It features search, filters, business details, ratings, and contact information that allows you to find and connect with what you need.">
+                <Screen across title="Map View" description="Map view is an intuitive and efficient method of looking up POIs in your locality. It features search, filters, business details, ratings, and contact information that allows you to find and connect with what you need.">
                     <div className="flex max-md:flex-col md:items-center gap-5 md:pr-24">
                         {/* The picture is cut off on its left, so it sits against the edge of the page. */}
                         <img src={map3} alt="Map on a phone held sideways, beside a list of businesses" className="max-md:max-h-56 max-md:self-start md:min-w-0 md:flex-6 object-contain" />
@@ -239,13 +239,13 @@ const Pagr = () => {
                     description={
                         <>
                             <p>The app offers advanced filters for a tailored experience, allowing you to find exactly what you’re looking for every time you open the app.</p>
-                            <p>The filters change dynamically based on the context of the search, allowing for control over budgets, distance, ratings, , cuisine, verification, etc.</p>
+                            <p>The filters change dynamically based on the context of the search, allowing for control over budgets, distance, ratings, cuisine, verification, etc.</p>
                         </>
                     }
                 >
                     <img src={filters} alt="Search on the map, with filters for budget, distance and rating" className="max-h-128 md:max-h-256 object-contain" />
                 </Screen>
-                <Screen across title="Community Features" description="Feature-rich community spaces were added to the app to help foster user-made communities and allow them to communicate and share in the app.">
+                <Screen across title="Profile Pages" description="Profiles bring a user’s posts, reviews and favourite businesses together in one place, along with their followers and the points they’ve earned on Pagr.">
                     {isPhone ? (
                         <PhoneMarquee screens={PROFILE_SCREENS} />
                     ) : (
