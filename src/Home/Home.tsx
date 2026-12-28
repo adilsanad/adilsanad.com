@@ -138,16 +138,7 @@ function Home() {
             {!ready && <span className="sr-only" role="status">Loading</span>}
             <SiteNav className="in" style={vars({ "--d": "1.8s" })} />
             <div className="aurora in" aria-hidden="true"><i /><i /><i /></div>
-            {inRow && (
-                <div className="aurora behind-row" aria-hidden="true">
-                    {[0, 1].map((copy) => (
-                        <div key={copy} className="wash">
-                            <div className="a"><i /><i /><i /></div>
-                            <div className="b"><i /><i /><i /></div>
-                        </div>
-                    ))}
-                </div>
-            )}
+            {inRow && <div className="aurora behind-row" aria-hidden="true"><i /><i /><i /></div>}
 
             <section className={inRow ? "track" : "track plain"}>
                 {reducedMotion && <OuterGears />}
