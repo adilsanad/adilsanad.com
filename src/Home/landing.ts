@@ -2,6 +2,7 @@
  * Motion for the landing page. React renders the markup once and this moves it, because
  * every tile changes on every frame and that would be wasted work as React state.
  */
+import { createAurora } from "./aurora";
 import { JOB_TITLES, PROJECTS } from "./content";
 import { stepThroughRow } from "./rowSteps";
 
@@ -201,6 +202,8 @@ interface Options {
 
 export const startLanding = (root: HTMLElement, { still, loading, column, card }: Options): Landing => {
     const wheel = createTitleWheel(root, still);
+    const heroGlow = root.querySelector<HTMLCanvasElement>(".aurora")!;
+    const heroAurora = createAurora(heroGlow);
     let running = true;
 
     if (still) {
@@ -215,6 +218,7 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
             stop: () => {
                 running = false;
                 window.removeEventListener("resize", measure);
+                heroAurora.stop();
                 wheel.destroy();
             },
         };
@@ -224,8 +228,8 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
     const rowStart = root.querySelector<HTMLElement>(".row-start");
     const words = root.querySelector<HTMLElement>(".words")!;
     const glass = root.querySelector<HTMLElement>(".glass")!;
-    const aurora = root.querySelector<HTMLElement>(".aurora")!;
-    const rowAurora = root.querySelector<HTMLElement>(".aurora.behind-row");
+    const rowGlow = root.querySelector<HTMLCanvasElement>(".aurora.behind-row");
+    const rowAurora = rowGlow && createAurora(rowGlow, PROJECTS.map(({ mount }) => mount));
     const cards = [...root.querySelectorAll<HTMLElement>(".projects > *")];
     const outerGears = [...root.querySelectorAll<HTMLElement>(".gears > div")].reverse();
     const tiles = [...root.querySelectorAll<HTMLElement>(".tile")].map((element) => ({
@@ -293,30 +297,8 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
         wheel.measure();
     };
 
-    /** Tells the glow behind the row whose card colours to take. landing.css softens and mixes them, so they follow the theme. */
-    let between = -1;
-    let here = -1;
-    const colourRow = (pan: number) => {
-        if (!rowAurora) return;
-        // Changing a colour repaints the glow, so only do it when there is a difference to see.
-        const at = Math.round(pan * 100) / 100;
-        const index = Math.min(last - 1, Math.floor(at));
-        if (index !== here) {
-            here = index;
-            [PROJECTS[index], PROJECTS[index + 1]].forEach(({ mount: [top, bottom] }, i) => {
-                const name = i ? "--next" : "--here";
-                rowAurora.style.setProperty(`${name}-top`, top);
-                rowAurora.style.setProperty(`${name}-bottom`, bottom);
-            });
-        }
-        if (at - index === between) return;
-        between = at - index;
-        rowAurora.style.setProperty("--between", between.toFixed(2));
-    };
-
     const placeTiles = (time: number, screens: number, dt: number) => {
         const pan = clamp((screens - ROW_AT) / ROW_SCROLL) * last;
-        colourRow(pan);
         const rowY = vh * (0.455 + Math.max(0, ROW_AT - screens));
 
         tiles.forEach((tile, i) => {
@@ -391,13 +373,17 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
 
     };
 
+    /** Fades a glow, and says whether there is anything of it to paint. */
     const show = (glow: HTMLElement, amount: number) => {
         glow.style.opacity = String(amount);
         glow.style.visibility = amount ? "" : "hidden";
+        return amount > 0;
     };
-    const fadeAuroras = (screens: number) => {
-        show(aurora, 1 - clamp((screens - 0.5) / 0.9));
-        if (rowAurora) show(rowAurora, clamp((screens - 0.55) / 0.6) * (1 - clamp((screens - ROW_AT - ROW_SCROLL - 0.2) / 0.7)));
+    const paintAuroras = (time: number, screens: number) => {
+        if (show(heroGlow, 1 - clamp((screens - 0.5) / 0.9))) heroAurora.paint(time);
+        if (!rowGlow) return;
+        const amount = clamp((screens - 0.55) / 0.6) * (1 - clamp((screens - ROW_AT - ROW_SCROLL - 0.2) / 0.7));
+        if (show(rowGlow, amount)) rowAurora!.paint(time, clamp((screens - ROW_AT) / ROW_SCROLL) * last);
     };
 
     /** The project in the middle of the screen. */
@@ -429,7 +415,7 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
 
         const screens = scroll / vh;
         current = findCard(screens);
-        fadeAuroras(screens);
+        paintAuroras(time, screens);
         // In a column the page scrolls the whole hero, so its tiles only float, and rest once it is out of sight.
         const along = column ? 0 : screens;
         const inView = window.scrollY < vh * (column ? 1.1 : ROW_AT + ROW_SCROLL + 1.1);
@@ -505,6 +491,8 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card }
             root.removeEventListener("pointerover", onPointerOver);
             root.removeEventListener("pointerleave", onPointerLeave);
             stage.removeEventListener("focusin", onFocus);
+            heroAurora.stop();
+            rowAurora?.stop();
             wheel.destroy();
             row?.destroy();
         },

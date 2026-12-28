@@ -137,8 +137,8 @@ function Home() {
         <div className={`landing${ready ? " ready" : ""}${returning ? " returning" : ""}${small ? " small" : ""}`} ref={root} aria-busy={!ready}>
             {!ready && <span className="sr-only" role="status">Loading</span>}
             <SiteNav className="in" style={vars({ "--d": "1.8s" })} />
-            <div className="aurora in" aria-hidden="true"><i /><i /><i /></div>
-            {inRow && <div className="aurora behind-row" aria-hidden="true"><i /><i /><i /></div>}
+            <canvas className="aurora in" aria-hidden="true" />
+            {inRow && <canvas className="aurora behind-row" aria-hidden="true" />}
 
             <section className={inRow ? "track" : "track plain"}>
                 {reducedMotion && <OuterGears />}
