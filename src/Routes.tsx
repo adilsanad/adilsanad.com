@@ -14,13 +14,15 @@ import UnifiedAssistant from "./projects/jurisphere/UnifiedAssistant";
 import DesignSystem from "./projects/jurisphere/DesignSystem";
 import ParallelReview from "./projects/jurisphere/ParallelReview";
 import LoadingScreen from "./components/LoadingScreen";
-import { usePreloader } from "./hooks/usePreloader";
+import { preload } from "./utils/preload";
 import { AnimatePresence } from "framer-motion";
+
+// The home page has its own loader, so only visits that start elsewhere need the loading screen.
+const startsAtHome = () => /^(#\/?(#.*)?)?$/.test(window.location.hash);
 
 const AppRoutes = () => {
   const [isMobile, setIsMobile] = useState(true);
-  const [showContent, setShowContent] = useState(false);
-  const { isLoading } = usePreloader();
+  const [isLoading, setIsLoading] = useState(() => !startsAtHome());
   
   useEffect(() => {
     const userAgent = navigator.userAgent.toLowerCase();
@@ -28,9 +30,7 @@ const AppRoutes = () => {
   }, []);
 
   useEffect(() => {
-    if (!isLoading) {
-      setShowContent(true);
-    }
+    if (isLoading) preload({ atLeast: 500 }).then(() => setIsLoading(false));
   }, [isLoading]);
 
   const ScrollToTop = () => {
@@ -54,12 +54,12 @@ const AppRoutes = () => {
         )}
       </AnimatePresence>
       
-      {showContent && (
+      {!isLoading && (
         <HashRouter basename="/">
           <ScrollToTop />
           <Layout isMobile={isMobile}>
             <Routes>
-              <Route path="/" element={<Home isMobile={isMobile} />} />
+              <Route path="/" element={<Home />} />
 
               <Route path="/jurisphere-assistant" element={<UnifiedAssistant isMobile={isMobile}/>} />
               <Route path="/jurisphere-design-system" element={<DesignSystem isMobile={isMobile}/>} />
