@@ -1,25 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router";
 import { motion, useInView, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { PINWHEEL } from "../../ds/shapes";
 import { mask } from "./GlassPinwheel";
 import "./About.css";
 
-const JOBS = [
-    { company: "Jurisphere", role: "Design Engineer", years: "2026 to now", note: "Legal AI. I do the UI, UX, design system and most of the frontend." },
-    { company: "CreatoRain", role: "Product Engineer", years: "2025 to 2026", note: "Influencer marketing, as the only product designer and frontend dev." },
-    { company: "AnswersAi", role: "Product Designer", years: "2024 to 2025", note: "I rebuilt the core web app. The company was acquired by Quizlet." },
-    { company: "Ozibook", role: "UX Designer", years: "2022 to 2023", note: "EdTech, while I was still at college." },
-];
-
-/** Where the beam starts, before it swings down to the first job. */
+/** Where the beam starts, before it swings down to my job. */
 const RESTING_ANGLE = -28;
 
-/** The photo in a glass pinwheel. Its lighthouse throws a beam at one of my jobs, and the pinwheel turns with it like a gear. */
+/** The photo in a glass pinwheel. Its lighthouse throws a beam at where I work now, and the pinwheel turns with it like a gear. */
 const About = () => {
     const photo = useRef<HTMLDivElement>(null);
     const lantern = useRef<HTMLElement>(null);
-    const jobs = useRef<HTMLUListElement>(null);
-    const [lit, setLit] = useState(0);
+    const job = useRef<HTMLDivElement>(null);
     const seen = useInView(photo, { once: true, amount: 0.6 });
     const still = useReducedMotion();
 
@@ -27,34 +20,20 @@ const About = () => {
     const turn = useTransform(angle, (a) => a * -1.5);
     const upright = useTransform(turn, (a) => -a);
 
-    const aim = useCallback(() => {
-        const from = lantern.current?.getBoundingClientRect();
-        const name = jobs.current?.children[lit]?.querySelector("h4")?.getBoundingClientRect();
-        if (!from || !name) return;
-        const to = (Math.atan2(name.top + name.height / 2 - from.top, name.left + name.width / 2 - from.left) * 180) / Math.PI;
-        if (still) angle.jump(to);
-        else angle.set(to);
-    }, [angle, lit, still]);
-
     useEffect(() => {
         if (!seen) return;
+        const aim = () => {
+            const from = lantern.current!.getBoundingClientRect();
+            const name = job.current!.querySelector("a")!.getBoundingClientRect();
+            const to = (Math.atan2(name.top + name.height / 2 - from.top, name.left + name.width / 2 - from.left) * 180) / Math.PI;
+            if (still) angle.jump(to);
+            else angle.set(to);
+        };
         aim();
         const resized = new ResizeObserver(aim);
-        resized.observe(jobs.current!);
+        resized.observe(job.current!);
         return () => resized.disconnect();
-    }, [aim, seen]);
-
-    // With no pointer to follow, the beam follows the scroll.
-    useEffect(() => {
-        if (window.matchMedia("(hover: hover)").matches) return;
-        const rows = [...jobs.current!.children];
-        const middle = new IntersectionObserver(
-            (entries) => entries.forEach(({ isIntersecting, target }) => isIntersecting && setLit(rows.indexOf(target))),
-            { rootMargin: "-55% 0px -44% 0px" }
-        );
-        rows.forEach((row) => middle.observe(row));
-        return () => middle.disconnect();
-    }, []);
+    }, [angle, seen, still]);
 
     return (
         <section className="about-me" id="aboutme">
@@ -106,18 +85,12 @@ const About = () => {
                     <p>I'm Adil Sanad, a design engineer based out of Bangalore, India. I graduated in Computer Science and Engineering from NIT Jalandhar, Punjab.</p>
                     <p>As a product designer with dev chops, I am able to coordinate much more closely between both design and dev teams. I speak English, Malayalam, Hindi and a fair bit of TypeScript.</p>
 
-                    <h3>Where I've worked</h3>
-                    <ul ref={jobs} onPointerLeave={(e) => e.pointerType === "mouse" && setLit(0)}>
-                        {JOBS.map(({ company, role, years, note }, index) => (
-                            <li key={company} className={index === lit ? "lit" : undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setLit(index)}>
-                                <h4>{company}</h4>
-                                <span className="role">{role}</span>
-                                <span className="years">{years}</span>
-                                <p>{note}</p>
-                            </li>
-                        ))}
-                    </ul>
-                    <p className="more">The rest is in <a href="/AdilCV2.pdf" target="_blank" rel="noopener noreferrer">my resume</a>.</p>
+                    <div className={`about-now${seen ? " lit" : ""}`} ref={job}>
+                        <p>Where I work now</p>
+                        <h3><Link to="/jurisphere-assistant">Jurisphere</Link></h3>
+                        <p><b>Design Engineer</b>, since April 2026</p>
+                        <p>Legal AI. I do the UI, UX, design system and most of the frontend.</p>
+                    </div>
                 </div>
             </div>
         </section>

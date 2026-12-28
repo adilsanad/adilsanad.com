@@ -7,11 +7,12 @@
     --haze: color-mix(in srgb, var(--accent-soft) 32%, transparent);
 
     --side: 48px;
+    --end: clamp(96px, 14svh, 150px);
 
     position: relative;
     z-index: 2;
     overflow: clip;
-    padding: clamp(96px, 13.5svh, 170px) max(var(--side), (100% - 1144px) / 2) clamp(56px, 8svh, 104px);
+    padding: clamp(96px, 13.5svh, 170px) max(var(--side), (100% - 1144px) / 2) var(--end);
     /* The page warms into the tint, which carries on into the footer. */
     background: linear-gradient(transparent, var(--tint) min(46svh, 420px));
     /* A little stronger than usual, as the beam passes behind it. */
@@ -21,6 +22,16 @@
     [data-theme="dark"] & {
         --beam: color-mix(in srgb, var(--glass-shine) 80%, transparent);
         --haze: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    /* The beam and the outer gear fade out before the footer. */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: var(--end);
+        background: linear-gradient(transparent, var(--tint) 85%);
+        pointer-events: none;
     }
 
     .about-layout {
@@ -148,40 +159,25 @@
         font: 700 clamp(34px, 4vw, 54px) / 1.08 var(--serif);
         color: var(--ink);
     }
-    h3 {
-        margin-top: clamp(32px, 5svh, 48px);
-        font-weight: 600;
-        color: var(--ink);
-    }
-    ul {
-        margin: 6px -20px 0;
-    }
-    li {
+    .about-now {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        align-items: baseline;
-        column-gap: 10px;
-        padding: 9px 20px;
+        gap: 6px;
+        margin-top: clamp(32px, 5.5svh, 52px);
 
-        p {
-            grid-column: 1 / -1;
-            text-wrap: pretty;
+        b {
+            font-weight: 600;
+            color: var(--ink);
         }
     }
-    h4 {
-        font: 700 23px/1.25 var(--serif);
-        color: var(--ink);
-        transition: color 0.4s;
+    h3 {
+        font: 700 clamp(30px, 3vw, 40px) / 1.2 var(--serif);
+
+        a {
+            font-weight: inherit;
+            transition: color 0.8s 0.3s;
+        }
     }
-    .role {
-        font-weight: 500;
-        color: var(--ink);
-    }
-    .years {
-        font-size: 15px;
-        font-variant-numeric: tabular-nums;
-    }
-    .lit h4 {
+    .lit h3 a {
         color: var(--accent-strong);
     }
     a {
@@ -220,15 +216,6 @@
         --side: 24px;
 
         font-size: 16px;
-    }
-    @media (max-width: 560px) {
-        li {
-            grid-template-columns: minmax(0, 1fr) auto;
-        }
-        .role {
-            grid-row: 2;
-            grid-column: 1 / -1;
-        }
     }
     @media (prefers-reduced-motion: reduce) {
         .about-gear {
