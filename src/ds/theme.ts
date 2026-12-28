@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 
 export type Theme = "light" | "dark";
 /** The brand colours. All but the first are in palettes.css. */
-const PALETTES = ["orange", "blue", "purple"];
+const PALETTES = ["orange", "blue", "purple", "baby"];
 
 /** index.html reads the same key before the first paint, so the page never flashes the wrong theme. */
 const KEY = "theme";

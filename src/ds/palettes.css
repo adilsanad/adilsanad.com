@@ -154,3 +154,81 @@
     --aurora-rose: rgb(114 110 201 / 0.14);
     --aurora-red: rgb(95 81 191 / 0.12);
 }
+
+[data-palette="baby"]:not([data-theme="dark"]) {
+    --page: #f7fafb;
+    --tint: #e8f3fc;
+    --ink: #40484d;
+    --body: #656e73;
+    --faint: #80888d;
+    --line: #e0e1e2;
+    --line-strong: rgb(64 72 77 / 0.3);
+    --accent: #74c0e8;
+    --accent-strong: #026281;
+    --accent-soft: #a8d5f3;
+    --accent-fill: #99d0f2;
+    --accent-glow: rgb(196 227 255 / 0.75);
+    --on-accent: #002737;
+    --glass: rgb(247 250 251 / 0.34);
+    --glass-solid: rgb(247 250 251 / 0.9);
+    --glass-glow: rgb(137 206 245 / 0.42);
+    --glass-edge: rgb(162 208 237 / 0.32);
+    --glass-shadow: rgb(2 98 129 / 0.28);
+    --frost: rgb(247 250 251 / 0.36);
+    --frost-solid: rgb(247 250 251 / 0.8);
+    --glass-warm: #89cef5;
+    --glass-warm-soft: #a8d5f3;
+    --glass-warm-faint: #cce6f8;
+    --glass-line: rgb(116 192 232 / 0.6);
+    --glass-line-faint: rgb(168 213 243 / 0.12);
+    --ember: #74c0e8;
+    --ember-light: #88cffa;
+    --gear-near: rgb(233 244 252 / 0.3);
+    --gear-near-line: rgb(162 208 237 / 0.3);
+    --gear-far: rgb(239 247 252 / 0.3);
+    --gear-far-line: rgb(162 208 237 / 0.17);
+    --aurora-orange: rgb(116 192 232 / 0.15);
+    --aurora-amber: rgb(165 209 246 / 0.18);
+    --aurora-rose: rgb(106 202 227 / 0.15);
+    --aurora-red: rgb(64 173 202 / 0.09);
+}
+
+[data-palette="baby"][data-theme="dark"] {
+    --page: #0f1416;
+    --tint: #141c21;
+    --surface: #131a1d;
+    --ink: #e1ecf4;
+    --body: #a1b0ba;
+    --faint: #77868f;
+    --line: #233037;
+    --line-strong: rgb(225 236 244 / 0.24);
+    --accent: #86c8ec;
+    --accent-strong: #96d7fe;
+    --accent-soft: #255670;
+    --accent-fill: #87c7eb;
+    --accent-glow: rgb(196 227 255 / 0.75);
+    --on-accent: #001c29;
+    --glass: rgb(22 32 38 / 0.42);
+    --glass-solid: rgb(20 28 33 / 0.94);
+    --glass-shine: rgb(212 236 254 / 0.1);
+    --glass-rim: rgb(192 229 254 / 0.16);
+    --glass-glow: rgb(116 192 232 / 0.2);
+    --frost: rgb(15 23 28 / 0.62);
+    --frost-solid: rgb(15 23 28 / 0.86);
+    --glass-lip: rgb(169 221 253 / 0.2);
+    --glass-warm: rgb(126 205 245 / 0.66);
+    --glass-warm-soft: rgb(147 213 249 / 0.38);
+    --glass-warm-faint: rgb(147 213 249 / 0.2);
+    --glass-line: rgb(169 221 253 / 0.8);
+    --glass-line-faint: rgb(152 216 254 / 0.3);
+    --ember: #68b7df;
+    --ember-light: #9fd2f3;
+    --gear-near: rgb(20 32 38 / 0.36);
+    --gear-near-line: rgb(169 221 253 / 0.2);
+    --gear-far: rgb(17 25 30 / 0.36);
+    --gear-far-line: rgb(169 221 253 / 0.12);
+    --aurora-orange: rgb(116 192 232 / 0.16);
+    --aurora-amber: rgb(130 187 223 / 0.16);
+    --aurora-rose: rgb(92 172 195 / 0.14);
+    --aurora-red: rgb(41 151 179 / 0.12);
+}

@@ -4,8 +4,8 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
-/** How far to turn each palette from orange, and how much darker its strongest colours are, as they'd look pale otherwise. */
-const PALETTES = { blue: { turn: 208, darken: 0.06 }, purple: { turn: 248, darken: 0.07 } };
+/** How far to turn each palette from orange, how much darker its strongest colours are, and how much of their strength they keep. */
+const PALETTES = { blue: { turn: 208, darken: 0.06 }, purple: { turn: 248, darken: 0.07 }, baby: { turn: 183, darken: -0.05, keep: 0.62 } };
 /** These mean the same thing in every palette. */
 const FIXED = /^--(tag-|sky|sheet|wash-)/;
 
@@ -35,11 +35,12 @@ const toRgb = ([L, C, h]) => {
         -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
     ];
 };
-const turned = (rgb, { turn, darken }) => {
+const turned = (rgb, { turn, darken, keep = 1 }) => {
     const [L, C, h] = toOklch(rgb);
-    const lightness = C > 0.1 && L > 0.55 ? L - darken : L;
+    const strong = C > 0.1 && L > 0.55;
+    const lightness = strong ? L - darken : L;
     // Some hues can't be as strong as orange, so weaken them until they fit.
-    let chroma = C;
+    let chroma = strong ? C * keep : C;
     let result;
     do {
         result = toRgb([lightness, chroma, h + (turn * Math.PI) / 180]);

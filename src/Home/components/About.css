@@ -1,111 +1,30 @@
 /* The About section of the home page. Everything is nested under .about-me. */
 .about-me {
     --serif: "Averia Serif Libre", Georgia, serif;
-    --photo: clamp(340px, 35vw, 510px);
     --side: 48px;
     --end: clamp(96px, 14svh, 150px);
 
     position: relative;
     z-index: 2;
-    overflow: clip;
     padding: clamp(96px, 13.5svh, 170px) max(var(--side), (100% - 1144px) / 2) var(--end);
     /* The page warms into the tint, which carries on into the footer. */
     background: linear-gradient(transparent, var(--tint) min(46svh, 420px));
     color: var(--body);
     font: 17px/1.55 "Albert Sans", system-ui, sans-serif;
 
-    /* The outer gear fades out before the footer. */
-    &::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 0;
-        height: var(--end);
-        background: linear-gradient(transparent, var(--tint) 85%);
-        pointer-events: none;
-    }
-
     .about-layout {
         display: grid;
-        grid-template-columns: var(--photo) minmax(0, 1fr);
-        align-items: center;
-        gap: clamp(40px, 5.6vw, 84px);
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 20px clamp(40px, 5.6vw, 84px);
     }
 
-    /* ---- the photo ---- */
-    .about-photo {
-        position: relative;
-        width: var(--photo);
-        aspect-ratio: 518 / 537;
-    }
-    .about-wheel,
-    .about-glass {
-        position: absolute;
-        inset: 0;
-    }
-    .about-glass {
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-
-        .fill {
-            fill: var(--glass);
-        }
-        stop {
-            stop-color: var(--glass-shine);
-        }
-        .glow {
-            stroke: var(--glass-glow);
-            stroke-width: 20;
-        }
-        .rim {
-            stroke: var(--glass-rim);
-            stroke-width: 4;
-        }
-        .edge {
-            fill: none;
-            stroke: var(--glass-edge);
-            stroke-width: 1.25;
-        }
-    }
-    .about-window {
-        position: absolute;
-        inset: 5.5%;
-        overflow: hidden;
-
-        img {
-            position: absolute;
-            left: -10%;
-            top: -35.7%;
-            width: 120%;
-            max-width: none;
-            height: auto;
-        }
-    }
-    .about-shadow {
-        position: absolute;
-        inset: 12% -4% -12%;
-        background: radial-gradient(closest-side, var(--glass-shadow), transparent);
-        opacity: 0.8;
-    }
-    /* A fainter gear behind, like the ones around the glass in the hero. */
-    .about-gear {
-        position: absolute;
-        inset: -19%;
-        width: 138%;
-        height: auto;
-        fill: none;
-        stroke: color-mix(in srgb, var(--accent) 24%, transparent);
-        animation: about-turn 150s linear infinite;
-    }
-
-    /* ---- the words ---- */
     .about-words {
-        position: relative;
-
         > p {
             max-width: 36em;
-            margin-top: 16px;
             text-wrap: pretty;
+        }
+        > p + p {
+            margin-top: 16px;
         }
     }
     h2 {
@@ -149,32 +68,13 @@
     }
 
     @media (max-width: 860px) {
-        --photo: min(420px, 82vw);
-
         .about-layout {
             grid-template-columns: minmax(0, 1fr);
-            justify-items: center;
-            /* Room for the outer gear. */
-            gap: calc(var(--photo) * 0.19 + 14px);
-        }
-        .about-words {
-            width: 100%;
         }
     }
     @media (max-width: 767px) {
         --side: 24px;
 
         font-size: 16px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .about-gear {
-            animation: none;
-        }
-    }
-}
-
-@keyframes about-turn {
-    to {
-        transform: rotate(360deg);
     }
 }

@@ -103,7 +103,6 @@ export const FIRST_IMAGES = ["/landing/face.webp", "/landing/face-cutout.webp", 
 /** Fetched quietly once the page is up: the rest of the home page, then the large images at the top of the case studies. */
 export const LATER_IMAGES = [
     ...PROJECTS.slice(FLOATING).map(({ image }) => image),
-    "/landing/me.webp",
     "/jurisphere/j-home.svg",
     "/jurisphere/s-board-light.svg",
     "/jurisphere/s-board-dark.svg",

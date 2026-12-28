@@ -1,7 +1,7 @@
 import { PINWHEEL } from "../../ds/shapes";
 
 /** Cuts an element to the pinwheel's outline. */
-export const mask = `url("data:image/svg+xml,${encodeURIComponent(
+const mask = `url("data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 518 537'><path d='${PINWHEEL}'/></svg>`
 )}") center / 100% 100%`;
 
