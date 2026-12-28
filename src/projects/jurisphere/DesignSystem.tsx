@@ -1,5 +1,5 @@
 import { CSSProperties, useState } from "react";
-import { Column, Cover, DesignBrief, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens } from "../../ds";
+import { Column, Cover, DesignBrief, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens, Shot } from "../../ds";
 import "./caseStudy.css";
 
 /** The same components in both themes, with a divider to drag between them. */
@@ -27,10 +27,12 @@ const ThemeBoard = () => {
     );
 };
 
-const TOKENS = [
-    { name: "Primary action", use: "Main call to action", style: { background: "#162441", color: "#fdfdfd" } },
-    { name: "Inset surface", use: "Nested content areas", style: { background: "#f5f4f3", color: "#3f3f3f" } },
-    { name: "Warning", use: "Needs attention", style: { background: "#fff3e3", color: "#834000", border: "1px solid #d08200" } },
+/** The families of colour, blended into each other. The exact values stay with Jurisphere. */
+const COLOURS = [
+    { name: "Surfaces", use: "Pages, cards and nested areas", blend: "#fbfaf9, #efece8 40%, #c9c3bb 72%, #8d867d", ink: "#2f2f2f" },
+    { name: "Actions", use: "Buttons, links and selection", blend: "#1a2a50, #2c4a8c 40%, #6d92e0 78%, #a9c2f6", ink: "#ffffff" },
+    { name: "Status", use: "Success, warning and error", blend: "#dcf3de, #e9f2d0 30%, #fbe9c6 58%, #f8d3c8", ink: "#3f3f3f" },
+    { name: "Data", use: "Charts and tags", blend: "#c3cfec, #d3c9ea 30%, #ebcdd6 54%, #f1dcc4 76%, #cfe3d6", ink: "#3f3f3f" },
 ];
 
 const APPS = [
@@ -39,12 +41,12 @@ const APPS = [
     { name: "Translation app", use: "Legal document translation" },
 ];
 
-/** Three semantic colours, and the three apps that share them. */
+/** The colour families, and the three apps that share them. */
 const Tokens = () => (
     <div className="flex flex-col gap-4 max-md:mx-6 p-6 md:p-12 rounded-[16px] bg-tint text-base">
-        <div className="grid md:grid-cols-3 gap-4">
-            {TOKENS.map(({ name, use, style }) => (
-                <div key={name} className="flex flex-col justify-between gap-8 md:min-h-44 p-6 rounded-[12px]" style={style}>
+        <div className="grid md:grid-cols-2 gap-4">
+            {COLOURS.map(({ name, use, blend, ink }) => (
+                <div key={name} className="flex flex-col min-h-40 md:min-h-52 p-6 rounded-[12px]" style={{ background: `linear-gradient(112deg in oklab, ${blend})`, color: ink }}>
                     <b className="font-medium text-xl">{name}</b>
                     {use}
                 </div>
@@ -79,6 +81,40 @@ const Menus = () => (
     </div>
 );
 
+const MOTIONS = [
+    { name: "Fast", use: "Switches and hover states", kind: "switch" },
+    { name: "Base", use: "Menus and tooltips", kind: "menu" },
+    { name: "Slow", use: "Panels and dialogs", kind: "panel" },
+];
+
+/** The three speeds, each on something that uses it. They play on hover, or on a tap. */
+const Motion = () => {
+    const [on, setOn] = useState("");
+    return (
+        <div className="grid md:grid-cols-3 gap-4 max-md:mx-6 p-4 md:p-8 rounded-[16px] bg-sky">
+            {MOTIONS.map(({ name, use, kind }) => (
+                <button
+                    key={kind}
+                    type="button"
+                    className={`motion-tile ${kind} ${on === kind ? "on" : ""}`}
+                    aria-label={`${name}: ${use}. Play`}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && setOn(kind)}
+                    onPointerLeave={(e) => e.pointerType === "mouse" && setOn("")}
+                    onClick={() => setOn(on === kind ? "" : kind)}
+                >
+                    <span className="demo" aria-hidden="true">
+                        <i><i /><i /><i /></i>
+                    </span>
+                    <span className="flex flex-col p-5">
+                        <b className="font-medium text-lg text-ink">{name}</b>
+                        {use}
+                    </span>
+                </button>
+            ))}
+        </div>
+    );
+};
+
 const DesignSystem = () => (
     <ProjectPage>
         <ProjectHeader
@@ -110,11 +146,24 @@ const DesignSystem = () => (
             ]}
         />
         <Screens>
-            <Screen title="Semantic Tokens" description="Tokens are named by purpose rather than value, which allows the same components to adapt across themes and products.">
+            <Screen title="Colour" description="Colours are named by purpose rather than value, which allows the same components to adapt across themes and products.">
                 <Tokens />
+            </Screen>
+            <Screen title="Typography" description="Inter is used across the interface, with EB Garamond for display text and documents. The whole scale can be adjusted from one setting, and respects the font size set in the user’s browser.">
+                <Shot scrolls src="/jurisphere/s-type.svg" alt="The type scale: display, title, heading, body, label and caption" />
+            </Screen>
+            <Screen title="Buttons &amp; Fields" description="Every state is defined within the component, from hover and focus to errors, so forms behave consistently across products.">
+                <Shot scrolls src="/jurisphere/s-buttons.svg" alt="Five kinds of button in their default, hover, focus and disabled states, and four sizes" caption="Button variants, states and sizes" />
+                <Shot scrolls src="/jurisphere/s-fields.svg" alt="Text fields in their default, focus and error states, with a select, a date, a locked field, checkboxes, radio buttons and switches" caption="Fields and selection controls" />
+            </Screen>
+            <Screen title="Status &amp; Feedback" description="Legal work often involves long-running tasks. Progress, loading and empty states keep users informed, while alerts and labels share one set of status colours, always paired with an icon and text.">
+                <Shot scrolls src="/jurisphere/s-status.svg" alt="Success, information, warning and error alerts, status labels, a progress bar, a loading placeholder and an empty state" caption="Alerts, progress, loading and empty states" />
             </Screen>
             <Screen title="Menus &amp; Popovers" description="Several overlapping menu patterns were consolidated into a small set with clear usage guidelines: dropdowns for simple lists, and popovers for richer content such as search. Accessibility was a priority, with keyboard and screen reader support built in through Radix UI.">
                 <Menus />
+            </Screen>
+            <Screen title="Motion" description="Motion is limited to a few shared speeds. Small controls respond quickly, while larger surfaces take slightly longer to settle into place.">
+                <Motion />
             </Screen>
         </Screens>
     </ProjectPage>
