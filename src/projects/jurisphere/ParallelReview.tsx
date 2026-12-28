@@ -51,7 +51,7 @@ const ParallelReview = () => (
                 <Shot scrolls src="/jurisphere/p-sheet.svg" alt="A sheet over the lower half of the table showing one question and its answer" caption="Full answer in a bottom sheet" />
             </Screen>
             <Screen title="Citations" description="Each citation opens the contract at the relevant clause, so findings can be verified without leaving the review.">
-                <Shot scrolls src="/jurisphere/p-clause.svg" alt="An agreement open with clause 14.2 highlighted" caption="Cited clause highlighted in the contract" />
+                <Shot scrolls corner src="/jurisphere/p-clause.svg" alt="An agreement open with clause 14.2 highlighted" caption="Cited clause highlighted in the contract" />
             </Screen>
             <Screen title="Follow-ups" description="Users can ask questions across the full set of contracts or add new columns from the chat. Answers fill in progressively, so work can continue in the meantime.">
                 <Shot scrolls src="/jurisphere/p-follow.svg" alt="The chat adding a question about liability caps while a new column fills in" caption="Adding a column from the chat" />
