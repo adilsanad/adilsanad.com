@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
 export const FLOATING = 5;
 
 /** What the first screen shows, loaded before the page opens. */
-export const FIRST_IMAGES = ["/landing/face.webp", ...PROJECTS.slice(0, FLOATING).map(({ image }) => image)];
+export const FIRST_IMAGES = ["/landing/face.webp", "/landing/face-cutout.webp", ...PROJECTS.slice(0, FLOATING).map(({ image }) => image)];
 
 /** Fetched quietly once the page is up: the rest of the home page, then the large images at the top of the case studies. */
 export const LATER_IMAGES = [

@@ -154,9 +154,45 @@
         font: 400 clamp(20px, 2vw, 27px) / 1.2 "Averia Libre", var(--serif);
         color: var(--body);
 
+    }
+    /* The scalloped badge takes the palette's colour, and the photo sits on it with no background of its own. */
+    .face {
+        position: relative;
+        width: 1.9em;
+        height: 1.9em;
+        flex: none;
+        cursor: pointer;
+        pointer-events: auto;
+        transition: scale 0.35s cubic-bezier(0.3, 0.9, 0.4, 1);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            -webkit-mask: url("/landing/face.webp") center / 100% 100%;
+            mask: url("/landing/face.webp") center / 100% 100%;
+            transition: rotate 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+        }
         img {
-            width: 1.9em;
-            height: 1.9em;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        /* The badge turns by one of its ten scallops behind the photo, so it ends up looking as it began. */
+        @media (hover: hover) {
+            &:hover {
+                scale: 1.07;
+            }
+            &:hover::before {
+                rotate: 36deg;
+            }
+        }
+        &:active {
+            scale: 0.95;
+        }
+        &:focus-visible {
+            border-radius: 50%;
         }
     }
     .blurb {
@@ -528,6 +564,10 @@
         }
     }
     @media (prefers-reduced-motion: reduce) {
+        .face,
+        .face::before {
+            transition: none;
+        }
         .in,
         .nudge {
             animation: none;

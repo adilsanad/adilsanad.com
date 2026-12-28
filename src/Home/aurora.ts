@@ -170,7 +170,7 @@ export const createAurora = (canvas: HTMLCanvasElement, mounts?: [string, string
         readTheme();
         paint(...last);
     });
-    themed.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    themed.observe(document.documentElement, { attributeFilter: ["data-theme", "data-palette"] });
 
     return {
         paint,

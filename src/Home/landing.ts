@@ -411,7 +411,7 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card, 
                 }
             }
             pic.style.setProperty("--r", `${14 / size}px`);
-            if (shade) shade.style.opacity = String(afloat * 0.42 + lift * 0.25);
+            if (shade) shade.style.opacity = String(afloat * 0.2 + lift * 0.16);
             if (caption) {
                 // The caption is set differently in the grid, so it fades out and back in on the way.
                 const inGrid = moved > 0.5;

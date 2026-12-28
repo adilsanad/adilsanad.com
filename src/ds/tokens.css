@@ -27,6 +27,7 @@
     --accent-strong: #913c08; /* accent text on hover, and small accent text */
     --accent-soft: #f0c4a8;
     --accent-fill: #f4a26e; /* the main button */
+    --accent-glow: rgb(255 214 180 / 0.75); /* light inside its edge */
     --on-accent: #3b1703;
 
     /* Tags */
@@ -90,6 +91,7 @@
     --accent-strong: #ffbd94;
     --accent-soft: #6e452c;
     --accent-fill: #f0935a;
+    --accent-glow: rgb(255 214 180 / 0.75);
     --on-accent: #2a1104;
 
     --tag-orange: #f5a273;

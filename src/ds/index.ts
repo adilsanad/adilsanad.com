@@ -15,4 +15,4 @@ export { default as SiteNav } from "./SiteNav";
 export { Chapter, Column, ProblemCard, Prose, TextLink } from "./Text";
 export { default as ThemeToggle } from "./ThemeToggle";
 export * from "./icons";
-export { useTheme } from "./theme";
+export { nextPalette, useTheme } from "./theme";

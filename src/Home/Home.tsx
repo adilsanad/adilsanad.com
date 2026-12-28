@@ -1,7 +1,7 @@
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { FIRST_IMAGES, FLOATING, JOB_TITLES, LATER_IMAGES, PROJECTS, Project } from "./content";
-import { SiteFooter, SiteNav } from "../ds";
+import { nextPalette, SiteFooter, SiteNav } from "../ds";
 import { Landing, startLanding, View } from "./landing";
 import { preload, preloadWhenIdle } from "../utils/preload";
 import GlassPinwheel from "./components/GlassPinwheel";
@@ -74,6 +74,22 @@ const Tile = ({ project, index, inRow }: { project: Project; index: number; inRo
         <div className="tile" style={style} {...repeated}>{content}</div>
     );
 };
+
+/** Adil's photo. Clicking it changes the colours of the whole site. */
+const Face = () => (
+    <button
+        type="button"
+        className="face"
+        aria-label="Change the site's colours"
+        title="Try another colour"
+        onClick={({ currentTarget }) => {
+            const { left, top, width, height } = currentTarget.getBoundingClientRect();
+            nextPalette(left + width / 2, top + height / 2);
+        }}
+    >
+        <img src="/landing/face-cutout.webp" alt="" draggable={false} />
+    </button>
+);
 
 /** The work as an ordinary list: a column on phones, and a grid for people who ask their device for less motion. */
 const ProjectGrid = () => (
@@ -172,7 +188,7 @@ function Home() {
                     <GlassPinwheel />
                     <div className="words">
                         <p className="hi in" style={vars({ "--d": ".6s" })}>
-                            Hi, I'm <img src="/landing/face.webp" alt="" /> Adil Sanad.
+                            Hi, I'm <Face /> Adil Sanad.
                         </p>
                         <h1 className="sr-only">Adil Sanad, design engineer</h1>
                         <button type="button" className="wheel in" style={vars({ "--d": ".8s" })} aria-label="Show the next job title">

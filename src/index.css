@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./ds/tokens.css";
+@import "./ds/palettes.css";
 
 @layer utilities {
   .custom-scrollbar::-webkit-scrollbar {
