@@ -41,7 +41,7 @@ const ParallelReview = () => (
         />
         <Screens>
             <Screen title="Review Setup" description="Setup was simplified to a single request. The assistant suggests the questions and documents, and users can adjust both before starting the review.">
-                <Shot scrolls src="/jurisphere/p-ask.svg" alt="A card listing suggested questions and ticked documents, with a Start Review button" caption="Suggested questions and documents" />
+                <Shot scrolls src="/jurisphere/p-ask.svg" alt="A setup card with the contracts as file cards, the five suggested questions beneath them, and a Start Review button" caption="Suggested documents and questions, ready to edit" />
             </Screen>
             <Screen title="Table View" description="The panel expands to give the table more room, with numbered rows and pinned document names for easier scanning. Column actions are grouped into one menu to reduce clutter, and a document view allows for reviewing one contract at a time.">
                 <Shot scrolls corner src="/jurisphere/p-menu.svg" alt="A menu open on a column header" caption="Column actions" />
