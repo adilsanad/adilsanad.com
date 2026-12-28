@@ -79,7 +79,7 @@ const DesignSystem = ({ isMobile }: { isMobile: boolean }) => (
     <CaseStudy
         isMobile={isMobile}
         header={{
-            title: "Design System",
+            title: "Jolly DS",
             subtitle: "2026 · Shipped",
             badges: [
                 { label: "Design System", color: "orange" },
@@ -87,7 +87,7 @@ const DesignSystem = ({ isMobile }: { isMobile: boolean }) => (
                 { label: "Shipped", color: "green" },
             ],
             description:
-                "The shared tokens and components behind Jurisphere’s web app, Word add-in and translation app. I started it in April 2026 and was its main contributor: I designed the components and built them in React, working with engineers who reviewed and extended it.",
+                "Jolly DS is Jurisphere’s design system: the shared tokens and components behind its web app, Word add-in and translation app. I started it in April 2026 and was its main contributor: I designed the components and built them in React, working with engineers who reviewed and extended it.",
             details: [
                 { label: "Role", value: "Design engineer" },
                 { label: "Tools", value: <p>React, TypeScript, Tailwind CSS, <br className="max-md:hidden" /> Radix UI, Storybook</p> },

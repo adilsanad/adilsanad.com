@@ -22,10 +22,10 @@ export const PROJECTS: Project[] = [
         mount: ["#8fa6d8", "#24386b"],
     },
     {
-        title: "Design System",
+        title: "Jolly DS",
         org: "Jurisphere",
         year: "2026",
-        description: "One set of tokens and React components, in light and dark, behind a web app, a Word add-in and a translation app.",
+        description: "A design system: one set of tokens and React components, in light and dark, behind a web app, a Word add-in and a translation app.",
         image: "/jurisphere/thumb-system.svg",
         link: "/jurisphere-design-system",
         mount: ["#f8dcc2", "#ee9a5f"],

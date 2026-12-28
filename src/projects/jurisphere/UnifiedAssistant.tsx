@@ -154,7 +154,7 @@ const UnifiedAssistant = ({ isMobile }: { isMobile: boolean }) => (
                 ),
             },
         ]}
-        next={{ title: "Design System", link: "/jurisphere-design-system" }}
+        next={{ title: "Jolly DS", link: "/jurisphere-design-system" }}
     />
 );
 
