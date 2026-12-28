@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 /** How far to turn each palette from orange, and how much darker its strongest colours are, as they'd look pale otherwise. */
-const PALETTES = { blue: { turn: 208, darken: 0.06 }, purple: { turn: 248, darken: 0.07 }, teal: { turn: 134, darken: 0.05 } };
+const PALETTES = { blue: { turn: 208, darken: 0.06 }, purple: { turn: 248, darken: 0.07 } };
 /** These mean the same thing in every palette. */
 const FIXED = /^--(tag-|sky|sheet|wash-)/;
 

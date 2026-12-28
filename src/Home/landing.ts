@@ -30,8 +30,8 @@ const SPRING = { stiffness: 58, damping: 8.6, pull: -2 };
 /** How the work is laid out on wide screens: one card at a time, or two to a row. */
 export type View = "row" | "grid";
 
-/** The grid: its widest, the room beside it for the toggle, the space under each caption, and seconds to change layout. */
-const GRID = { width: 1240, side: 84, below: 44, change: 0.85 };
+/** The grid: its widest, the least room beside it, the space under each caption, and seconds to change layout. */
+const GRID = { width: 1240, side: 48, below: 44, change: 0.85 };
 
 export interface Landing {
     /** Tells the loader how much has arrived, from 0 to 1. */
@@ -358,10 +358,9 @@ export const startLanding = (root: HTMLElement, { still, loading, column, card, 
         const rowY = vh * 0.455 + below;
         if (toggle) {
             const shown = clamp((screens - ROW_AT + 0.12) / 0.1);
-            const beside = mix(tileWidth / 2 + gap / 2, grid.width / 2 + GRID.side / 2, smooth(gridded));
             toggle.style.opacity = String(shown);
             toggle.style.visibility = shown ? "" : "hidden";
-            toggle.style.transform = `translate(${vw / 2 + beside}px, ${grid.top + below}px) translateX(-50%)`;
+            toggle.style.transform = `translate(-50%, ${below}px)`;
         }
 
         tiles.forEach((tile, i) => {

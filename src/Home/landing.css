@@ -411,13 +411,13 @@
             font-size: clamp(20px, 1.8vw, 26px);
         }
     }
-    /* Row or grid. It stays in the gap beside the cards as they go past, under the header. The glass is the header's. */
+    /* Row or grid. At the top of the screen, in the space between the two halves of the header, with the same glass. */
     .view-toggle {
         position: absolute;
-        left: 0;
-        top: 0;
+        left: 50%;
+        top: 20px; /* level with the middle of the header */
         z-index: 30; /* over the cards */
-        display: grid;
+        display: flex;
         padding: 4px;
         border-radius: 99px;
         background: var(--glass-solid);
@@ -430,20 +430,21 @@
         &::before {
             content: "";
             position: absolute;
-            inset: 4px 4px auto;
+            inset: 4px auto auto 4px;
+            width: 44px;
             height: 38px;
             border-radius: 99px;
             background: var(--accent-fill);
             transition: translate 0.45s cubic-bezier(0.3, 0.9, 0.4, 1);
         }
         &[data-view="grid"]::before {
-            translate: 0 38px;
+            translate: 44px 0;
         }
         button {
             position: relative;
             display: grid;
             place-items: center;
-            width: 38px;
+            width: 44px;
             height: 38px;
             border-radius: 99px;
             font-size: 19px;

@@ -6,7 +6,7 @@ const VIEWS = [
     { view: "grid", label: "Show as a grid", Icon: GridIcon },
 ] as const;
 
-/** Switches the work between one card at a time and a grid. landing.ts keeps it beside the cards. */
+/** Switches the work between one card at a time and a grid. landing.ts brings it in with the cards. */
 const ViewToggle = ({ view, onChange }: { view: View; onChange: (view: View) => void }) => (
     <div className="view-toggle" role="group" aria-label="Layout" data-view={view}>
         {VIEWS.map(({ view: option, label, Icon }) => (
