@@ -18,6 +18,8 @@ interface HiFiScrollerProps {
     imageContainerClassName?: string;
     imageContainerStyle?: React.CSSProperties;
     renderImage?: (section: HiFiSection, index: number) => React.ReactNode;
+    /** Gives images three quarters of the row instead of two thirds, and lets short sections be short. */
+    wide?: boolean;
 }
 
 const HiFiScroller = ({
@@ -30,20 +32,21 @@ const HiFiScroller = ({
     imageContainerClassName,
     imageContainerStyle,
     renderImage,
+    wide = false,
 }: HiFiScrollerProps) => {
     return (
         <div id={id} className={`col-span-full flex flex-col ${className ?? ''}`}>
             {sections.map((section, index) => (
                 <DivAnimation
                     key={section.id ?? section.title}
-                    className={`relative col-span-full flex max-md:flex-col gap-24 md:py-36 md:px-24 ${sectionBg} border border-neutral-100 custom-scrollbar ${
+                    className={`relative col-span-full flex max-md:flex-col ${wide ? 'gap-10 md:gap-16' : 'gap-24'} md:py-36 md:px-24 ${sectionBg} border border-neutral-100 custom-scrollbar ${
                         index === 0 ? 'rounded-[30px_30px_0px_0px]' : ''
                     } ${
                         index === sections.length - 1 ? 'rounded-[0px_0px_30px_30px]' : ''
                     }`}
                 >
                     {/* Left sticky text panel — 1/3 width */}
-                    <div className="flex flex-col gap-3 max-md:py-18 max-md:pb-12 max-md:p-10 md:flex-[1] md:h-screen -top-8 md:top-32 sticky max-md:bg-primary-100">
+                    <div className={`flex flex-col gap-3 max-md:py-18 max-md:pb-12 max-md:p-10 md:flex-[1] -top-8 md:top-32 max-md:bg-primary-100 ${wide ? 'md:sticky md:self-start max-md:pb-0' : 'md:h-screen sticky'}`}>
                         <h3 className="font-albert text-neutral-500">{label}</h3>
                         <div className="flex flex-col pt-5 md:pt-9 gap-4 md:gap-8 border-t border-neutral-100">
                             <h1 className={`${titleClassName} tracking-tight text-[1.5em] md:text-[2em] text-neutral-900`}>
@@ -54,7 +57,7 @@ const HiFiScroller = ({
                     </div>
 
                     {/* Right image area — 2/3 width */}
-                    <div className="flex flex-col md:flex-[2] gap-4 custom-scrollbar max-md:overflow-hidden">
+                    <div className={`flex flex-col gap-4 custom-scrollbar max-md:overflow-hidden ${wide ? 'min-w-0 md:flex-[3]' : 'md:flex-[2]'}`}>
                         {renderImage ? (
                             renderImage(section, index)
                         ) : (

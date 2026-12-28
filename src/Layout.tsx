@@ -10,12 +10,13 @@ interface LayoutProps {
 const Layout = ({ children, isHomePage, isMobile }: LayoutProps) => {
   const location = useLocation();
   const isHome = isHomePage ?? location.pathname === '/';
-  const isCreatorainPage = location.pathname.startsWith('/creatorain');
+  // These pages bring their own footer
+  const hasOwnFooter = /^\/(creatorain|jurisphere)/.test(location.pathname);
 
   return (
     <div className={`w-full ${isHome ? '' : 'grid grid-cols-8 md:grid-cols-16'}`}>
       <main className={isHome ? '' : 'col-span-full'}>{children}</main>
-      {!isHome && !isCreatorainPage && (
+      {!isHome && !hasOwnFooter && (
         <div className="col-span-full">
           <Footer isMobile={isMobile} id='contact' theme='light' />
         </div>

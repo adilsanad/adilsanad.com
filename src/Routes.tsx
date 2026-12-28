@@ -10,6 +10,9 @@ import Pagr from "./projects/Pagr";
 import CRDashboard from "./projects/CRDashboard";
 import CRWebsite from "./projects/CRWebsite";
 import CRCreatorApp from "./projects/CRCreatorApp";
+import UnifiedAssistant from "./projects/jurisphere/UnifiedAssistant";
+import DesignSystem from "./projects/jurisphere/DesignSystem";
+import ParallelReview from "./projects/jurisphere/ParallelReview";
 import LoadingScreen from "./components/LoadingScreen";
 import { usePreloader } from "./hooks/usePreloader";
 import { AnimatePresence } from "framer-motion";
@@ -58,6 +61,9 @@ const AppRoutes = () => {
             <Routes>
               <Route path="/" element={<Home isMobile={isMobile} />} />
 
+              <Route path="/jurisphere-assistant" element={<UnifiedAssistant isMobile={isMobile}/>} />
+              <Route path="/jurisphere-design-system" element={<DesignSystem isMobile={isMobile}/>} />
+              <Route path="/jurisphere-parallel-review" element={<ParallelReview isMobile={isMobile}/>} />
               <Route path="/aai-webapp-revamp" element={<AAIWebapp isMobile={isMobile}/>} />
               <Route path="/aai-website-refresh" element={<AAIWebsite isMobile={isMobile}/>}/>
               <Route path="/pagr" element={<Pagr isMobile={isMobile}/>} />

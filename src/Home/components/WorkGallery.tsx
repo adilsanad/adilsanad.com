@@ -32,6 +32,48 @@ function WorkGallery({ id, isMobile }: { id: string, isMobile: boolean }) {
 
   const galleryCardData: GalleryData[] = [
     {
+      org: "Jurisphere",
+      title: "Unified Assistant",
+      tags: ["AI", "Legal Tech", "Shipped"],
+      year: "2026",
+      description:
+        "One workspace for legal research, review and drafting, where every answer sits beside the sources it came from.",
+      image: '/jurisphere/thumb-assistant.svg',
+      link: '/jurisphere-assistant',
+      accentColor: '#8FA6D8',
+      gradient: 'linear-gradient(to bottom, #8FA6D8, #24386B)',
+      thumbPadding: 'p-8 pb-0',
+      objectFit: 'object-cover object-top',
+    },
+    {
+      org: "Jurisphere",
+      title: "Design System",
+      tags: ["React", "Tokens", "Storybook"],
+      year: "2026",
+      description:
+        "One set of tokens and React components, in light and dark, behind a web app, a Word add-in and a translation app.",
+      image: '/jurisphere/thumb-system.svg',
+      link: '/jurisphere-design-system',
+      accentColor: '#F8DCC2',
+      gradient: 'linear-gradient(to bottom, #F8DCC2, #EE9A5F)',
+      thumbPadding: 'p-8 pb-0',
+      objectFit: 'object-cover object-top',
+    },
+    {
+      org: "Jurisphere",
+      title: "Parallel Review",
+      tags: ["AI", "Legal Tech", "In progress"],
+      year: "2026",
+      description:
+        "The same questions put to a whole folder of agreements, answered in one table beside the chat that asked for it.",
+      image: '/jurisphere/thumb-parallel.svg',
+      link: '/jurisphere-parallel-review',
+      accentColor: '#CFE3D6',
+      gradient: 'linear-gradient(to bottom, #CFE3D6, #6FA88A)',
+      thumbPadding: 'p-8 pb-0',
+      objectFit: 'object-cover object-top',
+    },
+    {
       org: "CreatoRain",
       title: "Client Dashboard",
       tags: ["SaaS", "B2B", "AI-Powered"],
