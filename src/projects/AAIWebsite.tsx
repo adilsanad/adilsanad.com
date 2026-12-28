@@ -8,9 +8,9 @@ import oldSite from "../assets/images/website/oldsite.png";
 import subscriberHome from "../assets/images/website/snapshot.png";
 
 const COVERS = [
-    { src: hero1, alt: "The landing page's section on improving your grades" },
-    { src: cover, alt: "The new landing page, headed Answers to all your questions in seconds" },
-    { src: hero2, alt: "The landing page's student reviews" },
+    { src: hero1, phone: "/phone/aw-cover1.webp", alt: "The landing page's section on improving your grades" },
+    { src: cover, phone: "/phone/aw-cover2.webp", alt: "The new landing page, headed Answers to all your questions in seconds" },
+    { src: hero2, phone: "/phone/aw-cover3.webp", alt: "The landing page's student reviews" },
 ];
 
 const SCREENS = [
@@ -23,19 +23,19 @@ const SCREENS = [
                 <p>I also worked on the development of these pages in React + tailwind, and handled all animation and interaction design.</p>
             </>
         ),
-        shot: { src: landing, alt: "The whole landing page, from the hero to the footer", width: 1440, height: 7668 },
+        shot: { src: landing, phone: "/phone/aw-landing.webp", alt: "The whole landing page, from the hero to the footer", width: 1440, height: 7668 },
     },
     {
         id: "institutions",
         title: "Institutions Page",
         description: "I was responsible for designing and developing a b2b Institutions page from scratch, meant to cater towards school administrators with a new product vertical aimed at teaching professionals.",
-        shot: { src: institutions, alt: "The whole Institutions page, made for school administrators", width: 2880, height: 18362 },
+        shot: { src: institutions, phone: "/phone/aw-institutions.webp", alt: "The whole Institutions page, made for school administrators", width: 2880, height: 18362 },
     },
     {
         id: "subscriber",
         title: "Subscriber Home",
         description: "The redesign also involved all subpages and other non-functional pages, such as the homepage for subscribed users, FAQ's, T&C's etc.",
-        shot: { src: subscriberHome, alt: "The homepage that subscribed users see", width: 1010, height: 2539 },
+        shot: { src: subscriberHome, phone: "/phone/aw-subscriber.webp", alt: "The homepage that subscribed users see", width: 1010, height: 2539 },
     },
 ];
 
@@ -68,7 +68,7 @@ const AAIWebsite = () => (
             <ProblemCard>Due to poor usability and an outdated interface, the website had low user engagement and high drop-off rates. Visitors weren’t staying long or exploring deeper into the platform.</ProblemCard>
         </Column>
         <Reveal className="col-span-full md:col-span-12 md:col-start-3">
-            <Shot src={oldSite} alt="The old landing page, dark with a laptop beside the heading One Click Question Solving" caption="Original Landing Page" width={980} height={796} />
+            <Shot src={oldSite} phone="/phone/aw-old.webp" alt="The old landing page, dark with a laptop beside the heading One Click Question Solving" caption="Original Landing Page" width={980} height={796} />
         </Reveal>
         <Column>
             <p>To address this, we redesigned the website with a structured component system, improved navigation, and a more modern, user-friendly interface. These changes led to increased engagement, better retention, and improved overall user experience.</p>

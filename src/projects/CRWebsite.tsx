@@ -1,29 +1,29 @@
-import { Column, Cover, DesignBrief, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens, Shot } from "../ds";
+import { Column, Cover, DesignBrief, Picture, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens, Shot } from "../ds";
 
 const SCREENS = [
     {
         id: "hero",
         title: "Hero & Navigation",
         description: "Full-width hero section with animated product demo, clear value proposition, and intuitive navigation designed to hook restaurant operators within seconds.",
-        shot: { src: "/CRWebsite/landingpg.png", alt: "The whole landing page, from the hero to the footer", height: 9848 },
+        shot: { src: "/CRWebsite/landingpg.png", phone: "/phone/cw-landing.webp", alt: "The whole landing page, from the hero to the footer", height: 9848 },
     },
     {
         id: "features",
         title: "Features Overview",
         description: "A scroll-driven features walkthrough using alternating layouts, micro-animations, and real product screenshots to explain the platform without overwhelming visitors.",
-        shot: { src: "/CRWebsite/platformpg.png", alt: "The whole platform page, headed Restaurant Marketing done right", height: 16037 },
+        shot: { src: "/CRWebsite/platformpg.png", phone: "/phone/cw-platform.webp", alt: "The whole platform page, headed Restaurant Marketing done right", height: 16037 },
     },
     {
         id: "pricing",
         title: "Social Proof & Pricing",
         description: "Testimonials from real restaurant partners, ROI metrics, and a transparent pricing section designed to build trust and drive demo requests.",
-        shot: { src: "/CRWebsite/pricingpg.png", alt: "The whole pricing page", height: 4621 },
+        shot: { src: "/CRWebsite/pricingpg.png", phone: "/phone/cw-pricing.webp", alt: "The whole pricing page", height: 4621 },
     },
     {
         id: "blog",
         title: "Blog",
         description: "A content hub featuring industry insights, influencer marketing tips, and case studies — designed to drive organic traffic and establish CreatoRain as a thought leader in the hospitality marketing space.",
-        shot: { src: "/CRWebsite/blogpg.png", alt: "The whole blog page", height: 5017 },
+        shot: { src: "/CRWebsite/blogpg.png", phone: "/phone/cw-blog.webp", alt: "The whole blog page", height: 5017 },
     },
 ];
 
@@ -48,7 +48,7 @@ const CRWebsite = () => (
             ]}
         />
         <Cover mat="sky">
-            <img src="/CRWebsite/landingpg.png" alt="The landing page's hero, headed Influencer Marketing on Autopilot" className="max-md:max-h-[440px] object-cover object-top" width={2880} height={9848} />
+            <Picture src="/CRWebsite/landingpg.png" phone="/phone/cw-landing.webp" alt="The landing page's hero, headed Influencer Marketing on Autopilot" className="max-md:max-h-[440px] object-cover object-top" width={2880} height={9848} />
         </Cover>
         <Column>
             <p>The marketing website serves as the first touchpoint for potential clients — restaurant and hospitality brands looking to leverage influencer marketing. The site needed to translate product complexity into simple, compelling narratives.</p>

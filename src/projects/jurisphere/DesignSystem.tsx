@@ -1,16 +1,16 @@
 import { CSSProperties, useState } from "react";
-import { Column, Cover, DesignBrief, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens, Shot } from "../../ds";
+import { Column, Cover, DesignBrief, Picture, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens, Shot } from "../../ds";
 import "./caseStudy.css";
 
 /** The same components in both themes, with a divider to drag between them. */
 const ThemeBoard = () => {
-    const [split, setSplit] = useState(56);
+    const [split, setSplit] = useState(() => (matchMedia("(max-width: 767px)").matches ? 50 : 56));
     const [touched, setTouched] = useState(false);
 
     return (
         <div className="theme-board" style={{ "--x": `${split}%` } as CSSProperties}>
-            <img src="/jurisphere/s-board-light.svg" width={1440} height={900} alt="Component board in the light theme: menus, buttons, status messages, a chart, checkboxes and form fields" />
-            <img src="/jurisphere/s-board-dark.svg" width={1440} height={900} alt="The same component board in the dark theme" />
+            <Picture src="/jurisphere/s-board-light.svg" phone="/jurisphere/s-board-light-m.svg" width={1440} height={900} alt="Component board in the light theme: menus, buttons, status messages, a chart, checkboxes and form fields" />
+            <Picture src="/jurisphere/s-board-dark.svg" phone="/jurisphere/s-board-dark-m.svg" width={1440} height={900} alt="The same component board in the dark theme" />
             <input
                 type="range"
                 min={4}
@@ -150,14 +150,14 @@ const DesignSystem = () => (
                 <Tokens />
             </Screen>
             <Screen title="Typography" description="Inter is used across the interface, with EB Garamond for display text and documents. The whole scale can be adjusted from one setting, and respects the font size set in the user’s browser.">
-                <Shot scrolls src="/jurisphere/s-type.svg" alt="The type scale: display, title, heading, body, label and caption" />
+                <Shot src="/jurisphere/s-type.svg" phone="/jurisphere/s-type-m.svg" alt="The type scale: display, title, heading, body, label and caption" />
             </Screen>
             <Screen title="Buttons &amp; Fields" description="Every state is defined within the component, from hover and focus to errors, so forms behave consistently across products.">
-                <Shot scrolls src="/jurisphere/s-buttons.svg" alt="Five kinds of button in their default, hover, focus and disabled states, and four sizes" caption="Button variants, states and sizes" />
-                <Shot scrolls src="/jurisphere/s-fields.svg" alt="Text fields in their default, focus and error states, with a select, a date, a locked field, checkboxes, radio buttons and switches" caption="Fields and selection controls" />
+                <Shot src="/jurisphere/s-buttons.svg" phone="/jurisphere/s-buttons-m.svg" alt="Five kinds of button in their default, hover, focus and disabled states, and four sizes" caption="Button variants, states and sizes" />
+                <Shot src="/jurisphere/s-fields.svg" phone="/jurisphere/s-fields-m.svg" alt="Text fields in their default, focus and error states, with a select, a date, a locked field, checkboxes, radio buttons and switches" caption="Fields and selection controls" />
             </Screen>
             <Screen title="Status &amp; Feedback" description="Legal work often involves long-running tasks. Progress, loading and empty states keep users informed, while alerts and labels share one set of status colours, always paired with an icon and text.">
-                <Shot scrolls src="/jurisphere/s-status.svg" alt="Success, information, warning and error alerts, status labels, a progress bar, a loading placeholder and an empty state" caption="Alerts, progress, loading and empty states" />
+                <Shot src="/jurisphere/s-status.svg" phone="/jurisphere/s-status-m.svg" alt="Success, information, warning and error alerts, status labels, a progress bar, a loading placeholder and an empty state" caption="Alerts, progress, loading and empty states" />
             </Screen>
             <Screen title="Menus &amp; Popovers" description="Several overlapping menu patterns were consolidated into a small set with clear usage guidelines: dropdowns for simple lists, and popovers for richer content such as search. Accessibility was a priority, with keyboard and screen reader support built in through Radix UI.">
                 <Menus />

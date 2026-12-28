@@ -1,4 +1,4 @@
-import { Column, Cover, DesignBrief, ProblemCard, ProjectHeader, ProjectPage, Prose, Screen, Screens, Shot, TextLink } from "../../ds";
+import { Column, Cover, DesignBrief, Picture, ProblemCard, ProjectHeader, ProjectPage, Prose, Screen, Screens, Shot, TextLink } from "../../ds";
 
 /** Eight separate pages leading into one. */
 const OnePage = () => (
@@ -38,7 +38,7 @@ const UnifiedAssistant = () => (
             ]}
         />
         <Cover>
-            <img src="/jurisphere/j-home.svg" width={1440} height={900} alt="Ask Juris homepage: the question Where should we focus, a prompt box with its controls inside and beneath it, and three suggested skills" />
+            <Picture src="/jurisphere/j-home.svg" phone="/jurisphere/j-home-m.svg" width={1440} height={900} alt="Ask Juris homepage: the question Where should we focus, a prompt box with its controls inside and beneath it, and three suggested skills" />
         </Cover>
         <Column>
             <Prose>
@@ -59,26 +59,26 @@ const UnifiedAssistant = () => (
                 <OnePage />
             </Screen>
             <Screen title="Composer" description="The composer separates context from behaviour. Files and legal sources are added inside the input, while the mode, knowledge, research and drafting controls sit below it. In an active thread it collapses to a single line, keeping the focus on the conversation.">
-                <Shot scrolls src="/jurisphere/j-composer.svg" alt="The prompt box with two files attached, and Draft switched on in the row beneath" caption="Composer with attachments and Draft enabled" />
+                <Shot src="/jurisphere/j-composer.svg" phone="/jurisphere/j-composer-m.svg" alt="The prompt box with two files attached, and Draft switched on in the row beneath" caption="Composer with attachments and Draft enabled" />
             </Screen>
             <Screen title="Agent Reasoning" description="I replaced a generic loading state with a live plan of the agent’s steps, each expandable to show the underlying tool calls. Once complete, it collapses into a summary above the answer, so the process can be reviewed without getting in the way.">
-                <Shot scrolls src="/jurisphere/j-working.svg" alt="The assistant’s plan part way through: one step done, one running with its two searches listed, and two to come" caption="Live plan with tool calls" />
-                <Shot scrolls src="/jurisphere/j-answer.svg" alt="The finished answer under one line saying how long it took and how many steps" caption="Collapsed summary above the final answer" />
+                <Shot src="/jurisphere/j-working.svg" phone="/jurisphere/j-working-m.svg" alt="The assistant’s plan part way through: one step done, one running with its two searches listed, and two to come" caption="Live plan with tool calls" />
+                <Shot src="/jurisphere/j-answer.svg" phone="/jurisphere/j-answer-m.svg" alt="The finished answer under one line saying how long it took and how many steps" caption="Collapsed summary above the final answer" />
             </Screen>
             <Screen title="Tools as Artifacts" description={<p>Each tool’s output became an artifact: a card in the chat that opens in a side panel, where it can be refined through conversation. Parallel Review, the most complex of these, has{" "}<TextLink to="/jurisphere-parallel-review">its own case study</TextLink>.</p>}>
-                <Shot scrolls src="/jurisphere/j-made.svg" alt="One request answered with six cards: key dates, a company profile, a parallel review, a translation, a redline and a draft" caption="Multiple artifacts generated from a single request" />
-                <Shot scrolls src="/jurisphere/j-dates.svg" alt="A timeline of seven key dates beside the chat, each with its source and page, and two of them marked" caption="List of Dates, with results highlighted from the chat" />
+                <Shot src="/jurisphere/j-made.svg" phone="/jurisphere/j-made-m.svg" alt="One request answered with six cards: key dates, a company profile, a parallel review, a translation, a redline and a draft" caption="Multiple artifacts generated from a single request" />
+                <Shot src="/jurisphere/j-dates.svg" phone="/jurisphere/j-dates-m.svg" alt="A timeline of seven key dates beside the chat, each with its source and page, and two of them marked" caption="List of Dates, with results highlighted from the chat" />
             </Screen>
             <Screen title="Artifact Framework" description="All artifacts share a framework I first designed for drafting and parallel review, with consistent tabs, headers, actions and view controls. The content area adapts to the task, so new tools can be added without needing a layout of their own.">
-                <Shot scrolls src="/jurisphere/j-company.svg" alt="A company profile beside the chat: details, directors, charges and latest filings, each numbered to its source" caption="Company Profile, based on MCA filings" />
-                <Shot scrolls src="/jurisphere/j-translation.svg" alt="A lease in Marathi and English side by side, with clause 4 marked in both" caption="Translation, aligned by clause" />
-                <Shot scrolls src="/jurisphere/j-redline.svg" alt="A contract with additions and deletions marked, beside a list of changes that shift risk" caption="Redline, with changes grouped by risk" />
+                <Shot src="/jurisphere/j-company.svg" phone="/jurisphere/j-company-m.svg" alt="A company profile beside the chat: details, directors, charges and latest filings, each numbered to its source" caption="Company Profile, based on MCA filings" />
+                <Shot src="/jurisphere/j-translation.svg" phone="/jurisphere/j-translation-m.svg" alt="A lease in Marathi and English side by side, with clause 4 marked in both" caption="Translation, aligned by clause" />
+                <Shot src="/jurisphere/j-redline.svg" phone="/jurisphere/j-redline-m.svg" alt="A contract with additions and deletions marked, beside a list of changes that shift risk" caption="Redline, with changes grouped by risk" />
             </Screen>
             <Screen title="Sources &amp; Citations" description="Sources were previously repeated under every reply. I consolidated them into a single panel for the whole thread, grouped by type and synced to the answer in view. Each citation opens the source at the exact passage.">
-                <Shot scrolls src="/jurisphere/j-sources.svg" alt="An answer with five judgments and statutes listed in the sources panel" caption="Sources panel for the active answer" />
+                <Shot src="/jurisphere/j-sources.svg" phone="/jurisphere/j-sources-m.svg" alt="An answer with five judgments and statutes listed in the sources panel" caption="Sources panel for the active answer" />
                 <Shot
-                    scrolls
                     src="/jurisphere/j-judgment.svg"
+                    phone="/jurisphere/j-judgment-m.svg"
                     alt="A judgment open beside the answer with the cited passage highlighted"
                     caption="Cited passage highlighted in the judgment"
                 />

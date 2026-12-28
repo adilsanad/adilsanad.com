@@ -1,35 +1,35 @@
-import { Column, Cover, DesignBrief, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens, Shot } from "../ds";
+import { Column, Cover, DesignBrief, Picture, ProblemCard, ProjectHeader, ProjectPage, Screen, Screens, Shot } from "../ds";
 
 const SCREENS = [
     {
         id: "campaign-wizard",
         title: "Campaign Creation Wizard",
         description: "A step-by-step guided flow that walks restaurant marketing teams through campaign setup — from selecting objectives and budgets to choosing influencer criteria and content requirements.",
-        shot: { src: "/CRClient/wizard.png", alt: "Campaign wizard with the brand's details filled in from its website", width: 2383, height: 1395 },
+        shot: { src: "/CRClient/wizard.png", phone: "/phone/cr-wizard.webp", alt: "Campaign wizard with the brand's details filled in from its website", width: 2383, height: 1395 },
     },
     {
         id: "influencer-discovery",
         title: "Influencer Discovery & Selection",
         description: "A filterable, searchable directory of creators with audience insights, engagement metrics, and content previews — designed for non-technical users to find the right influencers quickly.",
-        shot: { src: "/CRClient/inflsearch.png", alt: "List of creators with their audience numbers and recent posts", width: 2479, height: 1557 },
+        shot: { src: "/CRClient/inflsearch.png", phone: "/phone/cr-discovery.webp", alt: "List of creators with their audience numbers and recent posts", width: 2479, height: 1557 },
     },
     {
         id: "campaign-inbox",
         title: "Campaign Inbox",
         description: "A centralized messaging hub where brand teams can communicate with influencers, review content submissions, and manage campaign-related conversations in one place.",
-        shot: { src: "/CRClient/inbox.png", alt: "Campaign inbox with conversations on the left and an open message on the right", width: 2479, height: 1557 },
+        shot: { src: "/CRClient/inbox.png", phone: "/phone/cr-inbox.webp", alt: "Campaign inbox with conversations on the left and an open message on the right", width: 2479, height: 1557 },
     },
     {
         id: "campaign-dashboard",
         title: "Campaign Dashboard",
         description: "A real-time overview of active campaigns with status tracking, performance metrics, content calendars, and at-a-glance insights for busy marketing teams.",
-        shot: { src: "/CRClient/dashboard.png", alt: "Campaign dashboard with totals along the top and lists of influencers below", width: 2479, height: 1497 },
+        shot: { src: "/CRClient/dashboard.png", phone: "/phone/cr-dashboard.webp", alt: "Campaign dashboard with totals along the top and lists of influencers below", width: 2479, height: 1497 },
     },
     {
         id: "influencer-management",
         title: "Influencer Management Table",
         description: "A comprehensive table view for managing influencer relationships — tracking statuses, payment history, past collaborations, and performance ratings across campaigns.",
-        shot: { src: "/CRClient/infltable.png", alt: "Table of influencers and their status in a campaign", width: 2479, height: 1399 },
+        shot: { src: "/CRClient/infltable.png", phone: "/phone/cr-influencers.webp", alt: "Table of influencers and their status in a campaign", width: 2479, height: 1399 },
     },
 ];
 
@@ -53,7 +53,7 @@ const CRDashboard = () => (
             ]}
         />
         <Cover mat="sky">
-            <img src="/CRClient/campaigns.png" alt="My Campaigns page with a photo card for each restaurant campaign" width={2367} height={1176} />
+            <Picture src="/CRClient/campaigns.png" phone="/phone/cr-campaigns.webp" alt="My Campaigns page with a photo card for each restaurant campaign" width={2367} height={1176} />
         </Cover>
         <Column>
             <p>Restaurant marketing teams need to run influencer campaigns but existing tools assume technical fluency. The dashboard bridges this gap with guided workflows, clear visual hierarchy, and natural language throughout.</p>

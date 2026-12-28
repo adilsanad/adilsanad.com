@@ -1,7 +1,7 @@
 /** The site's design system. Pages are put together from these, and colours come from tokens.css. */
 export { default as Badge } from "./Badge";
 export { default as DesignBrief } from "./DesignBrief";
-export { Band, Cover, CoverStrip, Shot } from "./Media";
+export { Band, Cover, CoverStrip, Picture, Shot } from "./Media";
 export { Palette, Typefaces } from "./Palette";
 export type { Swatch } from "./Palette";
 export { default as Personas } from "./Personas";

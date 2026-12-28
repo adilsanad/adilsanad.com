@@ -1,4 +1,4 @@
-import { Column, Cover, DesignBrief, ProblemCard, ProjectHeader, ProjectPage, Prose, Screen, Screens, Shot, TextLink } from "../../ds";
+import { Column, Cover, DesignBrief, Picture, ProblemCard, ProjectHeader, ProjectPage, Prose, Screen, Screens, Shot, TextLink } from "../../ds";
 
 const ParallelReview = () => (
     <ProjectPage>
@@ -20,7 +20,7 @@ const ParallelReview = () => (
             ]}
         />
         <Cover>
-            <img src="/jurisphere/p-table.svg" width={1440} height={900} alt="A chat on the left and, beside it, a table with one agreement per row and one question per column" />
+            <Picture src="/jurisphere/p-table.svg" phone="/jurisphere/p-table-m.svg" width={1440} height={900} alt="A chat on the left and, beside it, a table with one agreement per row and one question per column" />
         </Cover>
         <Column>
             <Prose>
@@ -41,20 +41,20 @@ const ParallelReview = () => (
         />
         <Screens>
             <Screen title="Review Setup" description="Setup was simplified to a single request. The assistant suggests the questions and documents, and users can adjust both before starting the review.">
-                <Shot scrolls src="/jurisphere/p-ask.svg" alt="A setup card with the contracts as file cards, the five suggested questions beneath them, and a Start Review button" caption="Suggested documents and questions, ready to edit" />
+                <Shot src="/jurisphere/p-ask.svg" phone="/jurisphere/p-ask-m.svg" alt="A setup card with the contracts as file cards, the five suggested questions beneath them, and a Start Review button" caption="Suggested documents and questions, ready to edit" />
             </Screen>
             <Screen title="Table View" description="The panel expands to give the table more room, with numbered rows and pinned document names for easier scanning. Column actions are grouped into one menu to reduce clutter, and a document view allows for reviewing one contract at a time.">
-                <Shot scrolls corner src="/jurisphere/p-menu.svg" alt="A menu open on a column header" caption="Column actions" />
-                <Shot scrolls src="/jurisphere/p-bydoc.svg" alt="One agreement with its answers listed below each other" caption="Document view" />
+                <Shot corner src="/jurisphere/p-menu.svg" phone="/jurisphere/p-menu-m.svg" alt="A menu open on a column header" caption="Column actions" />
+                <Shot src="/jurisphere/p-bydoc.svg" phone="/jurisphere/p-bydoc-m.svg" alt="One agreement with its answers listed below each other" caption="Document view" />
             </Screen>
             <Screen title="Answer Details" description="Cells show a short answer, with the full reasoning one click away. I explored a side panel and a modal, but the first was too cramped and the second hid the table. A bottom sheet gave the answer enough space while keeping the table in context.">
-                <Shot scrolls src="/jurisphere/p-sheet.svg" alt="A sheet over the lower half of the table showing one question and its answer" caption="Full answer in a bottom sheet" />
+                <Shot src="/jurisphere/p-sheet.svg" phone="/jurisphere/p-sheet-m.svg" alt="A sheet over the lower half of the table showing one question and its answer" caption="Full answer in a bottom sheet" />
             </Screen>
             <Screen title="Citations" description="Each citation opens the contract at the relevant clause, so findings can be verified without leaving the review.">
-                <Shot scrolls corner src="/jurisphere/p-clause.svg" alt="An agreement open with clause 14.2 highlighted" caption="Cited clause highlighted in the contract" />
+                <Shot corner src="/jurisphere/p-clause.svg" phone="/jurisphere/p-clause-m.svg" alt="An agreement open with clause 14.2 highlighted" caption="Cited clause highlighted in the contract" />
             </Screen>
             <Screen title="Follow-ups" description="Users can ask questions across the full set of contracts or add new columns from the chat. Answers fill in progressively, so work can continue in the meantime.">
-                <Shot scrolls corner src="/jurisphere/p-follow.svg" alt="The chat adding a question about liability caps while a new column fills in" caption="Adding a column from the chat" />
+                <Shot corner src="/jurisphere/p-follow.svg" phone="/jurisphere/p-follow-m.svg" alt="The chat adding a question about liability caps while a new column fills in" caption="Adding a column from the chat" />
             </Screen>
         </Screens>
     </ProjectPage>

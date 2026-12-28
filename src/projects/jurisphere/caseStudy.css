@@ -9,7 +9,7 @@
         width: 100%;
         height: auto;
     }
-    img + img {
+    picture + picture img {
         position: absolute;
         inset: 0;
         clip-path: inset(0 0 0 var(--x));

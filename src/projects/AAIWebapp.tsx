@@ -9,17 +9,17 @@ import notes from "../assets/images/webapp/notedexpanded.png";
 import quiz from "../assets/images/webapp/quiz.png";
 
 const COVERS = [
-    { src: hero1, alt: "A flashcard asking how to factor a polynomial" },
-    { src: cover, alt: "The webapp's home screen, asking what study materials to transform" },
-    { src: hero2, alt: "A multiple choice quiz question" },
+    { src: hero1, phone: "/phone/ai-cover1.webp", alt: "A flashcard asking how to factor a polynomial" },
+    { src: cover, phone: "/phone/ai-cover2.webp", alt: "The webapp's home screen, asking what study materials to transform" },
+    { src: hero2, phone: "/phone/ai-cover3.webp", alt: "A multiple choice quiz question" },
 ];
 
 const SCREENS = [
-    { src: home, alt: "Home screen with an upload bar and a grid of study tools" },
-    { src: quiz, alt: "Quiz mode with a multiple choice question" },
-    { src: flashcards, alt: "Flashcard mode with one card in the middle of the screen" },
-    { src: notes, alt: "A document's text beside the detailed notes made from it" },
-    { src: compactHome, alt: "Compact home screen with short prompts pointing to each feature" },
+    { src: home, phone: "/phone/ai-home.webp", alt: "Home screen with an upload bar and a grid of study tools" },
+    { src: quiz, phone: "/phone/ai-quiz.webp", alt: "Quiz mode with a multiple choice question" },
+    { src: flashcards, phone: "/phone/ai-cards.webp", alt: "Flashcard mode with one card in the middle of the screen" },
+    { src: notes, phone: "/phone/ai-notes.webp", alt: "A document's text beside the detailed notes made from it" },
+    { src: compactHome, phone: "/phone/ai-compact.webp", alt: "Compact home screen with short prompts pointing to each feature" },
 ];
 
 const AAIWebapp = () => (
